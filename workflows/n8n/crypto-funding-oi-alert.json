@@ -1,0 +1,435 @@
+{
+  "name": "Public Data Desk · Crypto Funding & Open Interest Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "644dfbc3-f80a-5786-96a9-5e16c73876dd",
+      "name": "Every Hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd5c3c1d-d634-5a52-9e99-67c2c7178ddc",
+              "name": "paymentSignature",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "e8dffba4-845d-5328-8bc6-1cc5417767cb",
+              "name": "fundingAprThresholdPct",
+              "value": 30,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ea1f3e75-9e9e-5df4-b92c-b2ec4ba5f9ce",
+      "name": "Payment Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Paste a base64 x402 PaymentPayload into paymentSignature, or replace the expression with a signer. Empty = the endpoints answer HTTP 402 with payment requirements."
+    },
+    {
+      "parameters": {
+        "url": "https://defi-funding-yield-intel.onrender.com/v1/funding-arb",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "20"
+            },
+            {
+              "name": "symbols",
+              "value": "BTC,ETH,SOL"
+            }
+          ]
+        }
+      },
+      "id": "4b819ab3-e77d-5886-85e8-0461dba0aa24",
+      "name": "Funding Arb",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "notes": "GET https://defi-funding-yield-intel.onrender.com/v1/funding-arb · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/oi-leaderboard",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "25"
+            }
+          ]
+        }
+      },
+      "id": "2545221e-0de3-5830-8722-fc35e61cb3b1",
+      "name": "OI Leaderboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        160
+      ],
+      "notes": "GET https://crypto-oi-orderbook-intel.onrender.com/v1/oi-leaderboard · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://perp-dex-intel.onrender.com/v1/perp-dex-brief",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "6bae0279-02a8-5e78-9318-e080924988a4",
+      "name": "Perp DEX Brief",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        320
+      ],
+      "notes": "GET https://perp-dex-intel.onrender.com/v1/perp-dex-brief · $0.02 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://perp-dex-intel.onrender.com/v1/hl-dydx-funding-arb",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "6e04498c-8100-54b0-b7b0-75a0d9737cd5",
+      "name": "HL vs dYdX Funding Arb",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        480
+      ],
+      "notes": "GET https://perp-dex-intel.onrender.com/v1/hl-dydx-funding-arb · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      },
+      "id": "bb2afaea-fa7f-5601-a7f1-e6a48770f150",
+      "name": "Merge Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Each HTTP Request node returns { statusCode, headers, body } (full response, never errors on 402).\nfunction read(name) {\n  let r;\n  try { r = $(name).first().json; } catch (e) { return { endpoint: name, ok: false, status: null, error: 'no output' }; }\n  const status = r.statusCode ?? null;\n  if (status === 200) return { endpoint: name, ok: true, status, data: r.body };\n  const pr = r.headers ? (r.headers['payment-required'] || r.headers['PAYMENT-REQUIRED']) : undefined;\n  let requirements = null;\n  if (pr) { try { requirements = JSON.parse(Buffer.from(pr, 'base64').toString('utf8')); } catch (e) { requirements = null; } }\n  return { endpoint: name, ok: false, status, payment_required: status === 402, accepts: requirements ? requirements.accepts : undefined, body: r.body };\n}\nfunction pick(obj, keys) {\n  if (!obj || typeof obj !== 'object') return obj;\n  const out = {};\n  for (const k of keys) if (obj[k] !== undefined) out[k] = obj[k];\n  return Object.keys(out).length ? out : obj;\n}\n\nconst names = [\"Funding Arb\", \"OI Leaderboard\", \"Perp DEX Brief\", \"HL vs dYdX Funding Arb\"];\nconst results = names.map(read);\nconst threshold = Number($('Payment Settings').first().json.fundingAprThresholdPct ?? 30);\n// Collect every numeric field whose key mentions funding/apr, as a simple cross-endpoint scan.\nconst hits = [];\nfunction scan(node, endpoint, path) {\n  if (node === null || node === undefined) return;\n  if (Array.isArray(node)) { node.forEach((v, i) => scan(v, endpoint, `${path}[${i}]`)); return; }\n  if (typeof node !== 'object') return;\n  for (const [k, v] of Object.entries(node)) {\n    const p = path ? `${path}.${k}` : k;\n    if (typeof v === 'number' && /funding|apr/i.test(k) && Math.abs(v) >= threshold) {\n      hits.push({ endpoint, field: p, value: v, symbol: node.symbol ?? node.coin ?? node.asset ?? node.market ?? null });\n    } else if (typeof v === 'object') scan(v, endpoint, p);\n  }\n}\nfor (const r of results) if (r.ok) scan(r.data, r.endpoint, '');\nconst unpaid = results.filter(r => !r.ok);\nconst sections = {};\nfor (const r of results) if (r.ok) sections[r.endpoint] = r.data;\nreturn [{ json: {\n  title: 'Crypto Funding & Open Interest Alert',\n  generated_at: new Date().toISOString(),\n  threshold_pct: threshold,\n  triggered: hits.length > 0,\n  hit_count: hits.length,\n  hits: hits.slice(0, 25),\n  paid_calls: results.length - unpaid.length,\n  total_calls: results.length,\n  sections,\n  unpaid: unpaid.map(r => pick(r, ['endpoint', 'status', 'payment_required', 'accepts'])),\n} }];\n"
+      },
+      "id": "a767f615-a37f-5069-b6e4-62e47da0440a",
+      "name": "Scan Funding Threshold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1120916b-b1ef-5ce2-915d-aac35cac6c1c",
+              "leftValue": "={{ $json.triggered }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d7043df4-f7c4-5fcf-9a89-f27bf9447f16",
+      "name": "Threshold Exceeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1160,
+        300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9452891b-f756-5dfe-9529-4ce366150272",
+      "name": "Alert Output",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5dfb3357-20e8-5bee-8eb6-e2d1e9d10263",
+      "name": "No Alert",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Every Hour": {
+      "main": [
+        [
+          {
+            "node": "Payment Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payment Settings": {
+      "main": [
+        [
+          {
+            "node": "Funding Arb",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OI Leaderboard",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Perp DEX Brief",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HL vs dYdX Funding Arb",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding Arb": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OI Leaderboard": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Perp DEX Brief": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "HL vs dYdX Funding Arb": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge Results": {
+      "main": [
+        [
+          {
+            "node": "Scan Funding Threshold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan Funding Threshold": {
+      "main": [
+        [
+          {
+            "node": "Threshold Exceeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Threshold Exceeded?": {
+      "main": [
+        [
+          {
+            "node": "Alert Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "tags": []
+}

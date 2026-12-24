@@ -8,6 +8,8 @@
 - **Discovery:** indexed in the [PayAI x402 Bazaar](https://facilitator.payai.network/discovery/resources) · machine-readable [`catalog.json`](catalog.json) · [`llms.txt`](llms.txt).
 - **TypeScript / JavaScript SDK** (`ts/`) with Vercel AI SDK, OpenAI and Anthropic tool adapters.
 - **MCP server** included ([`mcp/`](mcp/)) so any MCP client can search and call every endpoint.
+- **OpenAPI 3.1 spec:** [`openapi.json`](https://git2thechoppa.github.io/public-data-desk-x402/openapi.json) covering all 186 endpoints (402 responses, `PAYMENT-SIGNATURE`, Base USDC pricing).
+- **n8n workflows:** ready-to-import templates in [`workflows/n8n/`](workflows/n8n/).
 - **Interactive directory:** browse, search and filter all 186 endpoints at **https://git2thechoppa.github.io/public-data-desk-x402/** (with copy-paste curl, TypeScript, Python and MCP snippets for every endpoint).
 
 | | |
@@ -518,6 +520,8 @@ All endpoints are `GET` and return JSON. Prices are per call in USDC on Base. Fu
 
 - [`catalog.json`](catalog.json) — every live endpoint with URL, service, path, method, price (USDC and atomic units), category, pack, description, tags, and example query params.
 - [`llms.txt`](llms.txt) — [llmstxt.org](https://llmstxt.org/)-style index for AI agents and crawlers.
+- [OpenAPI 3.1 spec](https://git2thechoppa.github.io/public-data-desk-x402/openapi.json) ([`docs/openapi.json`](docs/openapi.json)) — all 186 endpoints with `402 Payment Required` responses, the `PAYMENT-SIGNATURE` header and `x-x402` pricing metadata. Generate: `python3 scripts/build_openapi.py`; validate: `python3 scripts/validate_openapi.py`.
+- [n8n workflow templates](workflows/n8n/) — Daily DeFi Risk & Yield Briefing, Stablecoin & L2 TVL Monitor, Crypto Funding & Open Interest Alert.
 - Regenerate: `python3 scripts/build_catalog.py && python3 scripts/build_docs.py`.
 
 ## Data & disclaimer

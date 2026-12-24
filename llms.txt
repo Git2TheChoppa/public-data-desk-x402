@@ -25,6 +25,8 @@
 - [README](https://github.com/Git2TheChoppa/public-data-desk-x402): developer and agent quickstart with code examples
 - [MCP server](https://github.com/Git2TheChoppa/public-data-desk-x402/tree/main/mcp): stdio MCP server with bundled catalog
 - [PayAI x402 Bazaar](https://facilitator.payai.network/discovery/resources): discovery index
+- [OpenAPI 3.1 spec](https://git2thechoppa.github.io/public-data-desk-x402/openapi.json): all 186 endpoints with 402 responses, PAYMENT-SIGNATURE header and x402 pricing metadata
+- [n8n workflow templates](https://github.com/Git2TheChoppa/public-data-desk-x402/tree/main/workflows/n8n): ready-to-import automation templates
 
 ## AI agent bounties
 

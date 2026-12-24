@@ -1,0 +1,479 @@
+{
+  "name": "Public Data Desk · Stablecoin & L2 TVL Monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "98f59d64-e10f-5906-9879-25bf18628243",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29d45028-802e-502f-a6ed-51144c04211e",
+              "name": "paymentSignature",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4895d535-701f-5175-8520-022b203eb372",
+      "name": "Payment Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Paste a base64 x402 PaymentPayload into paymentSignature, or replace the expression with a signer. Empty = the endpoints answer HTTP 402 with payment requirements."
+    },
+    {
+      "parameters": {
+        "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/stablecoin-peg-risk",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "30"
+            },
+            {
+              "name": "min_mcap_usd",
+              "value": "10000000"
+            }
+          ]
+        }
+      },
+      "id": "57d02c6f-9df5-5d02-af85-ac16a8dad420",
+      "name": "Stablecoin Peg Risk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "notes": "GET https://stablecoin-chain-flow-intel.onrender.com/v1/stablecoin-peg-risk · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/bridge-flows",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "25"
+            }
+          ]
+        }
+      },
+      "id": "16290443-a1bf-5e6f-91ae-ca806a4dd9d3",
+      "name": "Bridge Flows",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        140
+      ],
+      "notes": "GET https://stablecoin-chain-flow-intel.onrender.com/v1/bridge-flows · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/chain-capital-rotation",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "25"
+            }
+          ]
+        }
+      },
+      "id": "3a8c37bd-8ac4-552a-8bdd-a1eafc94aa7f",
+      "name": "Chain Capital Rotation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        280
+      ],
+      "notes": "GET https://stablecoin-chain-flow-intel.onrender.com/v1/chain-capital-rotation · $0.02 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://clearca-base-intel.onrender.com/v1/base-tvl-protocols",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "7d87041f-7ab1-5401-98a0-a88845baacec",
+      "name": "Base TVL & Protocols",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        420
+      ],
+      "notes": "GET https://clearca-base-intel.onrender.com/v1/base-tvl-protocols · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/arbitrum-tvl-protocols",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "b9f21355-c5e0-5fbf-941a-c3b459184c6f",
+      "name": "Arbitrum TVL & Protocols",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        560
+      ],
+      "notes": "GET https://stablecoin-chain-flow-intel.onrender.com/v1/arbitrum-tvl-protocols · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "url": "https://evm-gas-blob-intel.onrender.com/v1/optimism-tvl-protocols",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "PAYMENT-SIGNATURE",
+              "value": "={{ $('Payment Settings').item.json.paymentSignature }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "f2421cc1-6cb4-57ee-bd34-dfbd908aef9f",
+      "name": "Optimism TVL & Protocols",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        700
+      ],
+      "notes": "GET https://evm-gas-blob-intel.onrender.com/v1/optimism-tvl-protocols · $0.01 USDC per call (x402, Base mainnet)"
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 6
+      },
+      "id": "db8bc56e-6431-5479-9e23-fe9d94bd1960",
+      "name": "Merge Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Each HTTP Request node returns { statusCode, headers, body } (full response, never errors on 402).\nfunction read(name) {\n  let r;\n  try { r = $(name).first().json; } catch (e) { return { endpoint: name, ok: false, status: null, error: 'no output' }; }\n  const status = r.statusCode ?? null;\n  if (status === 200) return { endpoint: name, ok: true, status, data: r.body };\n  const pr = r.headers ? (r.headers['payment-required'] || r.headers['PAYMENT-REQUIRED']) : undefined;\n  let requirements = null;\n  if (pr) { try { requirements = JSON.parse(Buffer.from(pr, 'base64').toString('utf8')); } catch (e) { requirements = null; } }\n  return { endpoint: name, ok: false, status, payment_required: status === 402, accepts: requirements ? requirements.accepts : undefined, body: r.body };\n}\nfunction pick(obj, keys) {\n  if (!obj || typeof obj !== 'object') return obj;\n  const out = {};\n  for (const k of keys) if (obj[k] !== undefined) out[k] = obj[k];\n  return Object.keys(out).length ? out : obj;\n}\n\nconst names = [\"Stablecoin Peg Risk\", \"Bridge Flows\", \"Chain Capital Rotation\", \"Base TVL & Protocols\", \"Arbitrum TVL & Protocols\", \"Optimism TVL & Protocols\"];\nconst results = names.map(read);\nconst get = (n) => { const r = results.find(x => x.endpoint === n); return r && r.ok ? r.data : null; };\nconst l2 = {\n  base: get('Base TVL & Protocols'),\n  arbitrum: get('Arbitrum TVL & Protocols'),\n  optimism: get('Optimism TVL & Protocols'),\n};\nconst unpaid = results.filter(r => !r.ok);\nconst lines = [`Stablecoin & L2 TVL Monitor — ${new Date().toISOString()}`, `Paid responses: ${results.length - unpaid.length}/${results.length}`];\nfor (const [k, v] of Object.entries(l2)) {\n  const tvl = v && (v.tvl_usd ?? v.chain_tvl_usd ?? v.tvl);\n  lines.push(`- ${k}: ${tvl !== undefined && tvl !== null ? '$' + Number(tvl).toLocaleString('en-US') + ' TVL' : (v ? 'data received' : 'no data')}`);\n}\nfor (const r of unpaid) lines.push(`- ${r.endpoint}: HTTP ${r.status}${r.payment_required ? ' (payment required: supply PAYMENT-SIGNATURE)' : ''}`);\nreturn [{ json: {\n  title: 'Stablecoin & L2 TVL Monitor',\n  generated_at: new Date().toISOString(),\n  alert: unpaid.length > 0 ? 'incomplete' : 'ok',\n  stablecoin_peg_risk: get('Stablecoin Peg Risk'),\n  bridge_flows: get('Bridge Flows'),\n  chain_capital_rotation: get('Chain Capital Rotation'),\n  l2_tvl: l2,\n  unpaid: unpaid.map(r => pick(r, ['endpoint', 'status', 'payment_required', 'accepts'])),\n  summary_text: lines.join('\\n'),\n} }];\n"
+      },
+      "id": "3335fb0d-f654-58fe-bb54-39351ba894b1",
+      "name": "Format Monitor Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "958515b0-bea0-5d65-a6a1-af94251dad20",
+      "name": "Monitor Output",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [
+        [
+          {
+            "node": "Payment Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payment Settings": {
+      "main": [
+        [
+          {
+            "node": "Stablecoin Peg Risk",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Bridge Flows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Chain Capital Rotation",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Base TVL & Protocols",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Arbitrum TVL & Protocols",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Optimism TVL & Protocols",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stablecoin Peg Risk": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bridge Flows": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Chain Capital Rotation": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Base TVL & Protocols": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Arbitrum TVL & Protocols": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Optimism TVL & Protocols": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Merge Results": {
+      "main": [
+        [
+          {
+            "node": "Format Monitor Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Monitor Payload": {
+      "main": [
+        [
+          {
+            "node": "Monitor Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "tags": []
+}
