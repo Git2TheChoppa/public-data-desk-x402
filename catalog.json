@@ -1,0 +1,3430 @@
+{
+  "provider": "Public Data Desk",
+  "name": "Public Data Desk x402 API catalog",
+  "description": "Machine-readable index of live Public Data Desk pay-per-call HTTP APIs. Each call is paid in USDC on Base mainnet via the x402 protocol; no API keys or subscriptions.",
+  "homepage": "https://github.com/Git2TheChoppa/public-data-desk-x402",
+  "protocol": "x402",
+  "x402_version": 2,
+  "scheme": "exact",
+  "network": "eip155:8453",
+  "network_name": "Base mainnet",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "asset_symbol": "USDC",
+  "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+  "facilitator": "https://facilitator.payai.network",
+  "bazaar_discovery": "https://facilitator.payai.network/discovery/resources",
+  "generated_at": "2026-12-24T15:36:35+00:00",
+  "total_endpoints": 186,
+  "total_services": 24,
+  "total_packs": 64,
+  "categories": {
+    "agent-bounties": 1,
+    "base-onchain": 3,
+    "bitcoin-network": 3,
+    "cex-dex-execution": 3,
+    "chain-ecosystem": 120,
+    "defi-fundamentals": 3,
+    "defi-lending": 3,
+    "defi-yields-funding": 3,
+    "derivatives-microstructure": 6,
+    "dex-token-risk": 3,
+    "macro-regime": 3,
+    "market-regime-sentiment": 3,
+    "network-fees-execution": 6,
+    "options-volatility": 3,
+    "prediction-markets": 4,
+    "rwa-treasuries": 3,
+    "sec-filings": 1,
+    "security-governance": 3,
+    "stablecoins-flows": 3,
+    "staking-restaking": 6,
+    "token-unlocks": 3
+  },
+  "endpoints": [
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/btc-network-brief",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/btc-network-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "bitcoin-network",
+      "pack": "btc-mempool-network-intel",
+      "description": "Use when you need a Bitcoin network call: structured agent brief combining mempool congestion and fees with difficulty retarget and hashrate trend, classifying the fee regime (low, normal, elevated, congested, extreme) and miner pressure outlook (easing, neutral, tightening), with a recommended fee tier and broadcast strategy (batch/wait vs pay fastest) and a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "bitcoin",
+        "mempool",
+        "fees",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/difficulty-hashrate",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/difficulty-hashrate",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "bitcoin-network",
+      "pack": "btc-mempool-network-intel",
+      "description": "Use when you need Bitcoin difficulty and hashrate: current tip height, difficulty adjustment progress %, estimated retarget % change, remaining blocks and time, estimated retarget timestamp (UTC), previous retarget %, and the 30-day network hashrate trend (current, 7d and 30d average EH/s, 30d % change, current difficulty) with a miner outlook (easing / neutral / tightening). No query parameters required",
+      "tags": [
+        "bitcoin",
+        "difficulty",
+        "hashrate",
+        "mining",
+        "retarget"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/flare-ecosystem-brief",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/flare-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "flare-ecosystem-intel",
+      "description": "Use when you need a Flare ecosystem call: structured agent brief combining the Flare capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Flare yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "flare",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/flare-tvl-protocols",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/flare-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "flare-ecosystem-intel",
+      "description": "Use when you need Flare ecosystem size and structure: live Flare chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Flare DeFi protocols by Flare TVL (Firelight, Clearstar, Upshift, Morpho Blue, Kinetic and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'Flare' verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "flare",
+        "flare-network",
+        "flr",
+        "tvl",
+        "defi"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/flare-yields-stablecoins",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/flare-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "flare-ecosystem-intel",
+      "description": "Use when you need Flare stablecoin flows and yields: live Flare stablecoin supply breakdown (USDT, USDX, USDC and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Flare DeFi yield pools (TVL >= $1M plus largest_flare_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "flare",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usdc"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/mempool-fees",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/mempool-fees",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "bitcoin-network",
+      "pack": "btc-mempool-network-intel",
+      "description": "Use when you need live Bitcoin fees and mempool state: fastest, half-hour, hour, economy and minimum sat/vB fee rates, estimated sats/BTC/USD cost of a standard 140-vB native SegWit transaction at each tier (live BTC/USD), mempool tx count, total vSize (vB and vMB), total fees (BTC and USD), fee histogram and estimated blocks to clear, plus a fee regime label. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "bitcoin",
+        "mempool",
+        "fees",
+        "sat-vb",
+        "onchain"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/sui-ecosystem-brief",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/sui-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "sui-ecosystem-intel",
+      "description": "Use when you need a Sui ecosystem call: structured agent brief combining the Sui capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Sui yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "sui",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/sui-tvl-protocols",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/sui-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "sui-ecosystem-intel",
+      "description": "Use when you need Sui ecosystem size and structure: live Sui chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Sui DeFi protocols by Sui TVL (Suilend, Fluid Lending, NAVI, Avalon, SpringSui and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "sui",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com/v1/sui-yields-stablecoins",
+      "service": "btc-mempool-network-intel.onrender.com",
+      "path": "/v1/sui-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "sui-ecosystem-intel",
+      "description": "Use when you need Sui stablecoin flows and yields: live Sui stablecoin supply breakdown (USDC, USDT, USDSUI, rcUSD, BUCK, suiUSDe, FDUSD, AUSD) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Sui DeFi yield pools (Suilend, NAVI, Fluid, Cetus, Scallop, Bluefin, Ember and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "sui",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/cex-dex-spreads",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/cex-dex-spreads",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "cex-dex-execution",
+      "pack": "cex-dex-spread-intel",
+      "description": "Use when you need live CEX vs DEX price dislocations: for 15 liquid tokens (ETH, BTC, SOL, LINK, UNI, AAVE, ARB, OP, LDO, CRV, SKY, PENDLE, AERO, SUI, AVAX) the CEX median mid, best bid / best ask and venue, per-venue CEX quotes, the top-liquidity DEX pool price, venue, chain and liquidity, dislocation in bps and direction (dex_premium / cex_premium), and an executable arbitrage leg with gross and net-of-fee bps and signal. Ranked by absolute dislocation. Optional symbol, min_spread_bps, limit. No query parameters required",
+      "tags": [
+        "crypto",
+        "cex",
+        "dex",
+        "spread",
+        "arbitrage"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/cross-cex-arb",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/cross-cex-arb",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "cex-dex-execution",
+      "pack": "cex-dex-spread-intel",
+      "description": "Use when you need live cross-exchange spot arbitrage: per token the bid/ask on Coinbase, Kraken, OKX, Bitstamp and Gemini, the buy-low venue (lowest ask) and sell-high venue (highest bid), gross mid spread in bps, executable bid-vs-ask spread in bps and net-of-fee bps with signal, ranked by executable spread. Optional symbol, min_spread_bps, limit. No query parameters required",
+      "tags": [
+        "crypto",
+        "cex",
+        "arbitrage",
+        "cross-exchange",
+        "spread"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/execution-venue-brief",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/execution-venue-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "cex-dex-execution",
+      "pack": "cex-dex-spread-intel",
+      "description": "Use when you need to choose where to execute a spot trade: best venue to buy and to sell (CEX vs DEX, before and after assumed fees) per token, CEX-vs-DEX dislocation and arb signal, cross-CEX opportunity, the largest dislocations and a structured agent brief. Optional symbol; omitted = market-wide brief across all tracked tokens. No query parameters required",
+      "tags": [
+        "crypto",
+        "execution",
+        "venue",
+        "best-execution",
+        "arbitrage"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/polygon-ecosystem-brief",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/polygon-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "polygon-ecosystem-intel",
+      "description": "Use when you need a Polygon ecosystem call: structured agent brief combining the Polygon capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Polygon yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "polygon",
+        "pol",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/polygon-tvl-protocols",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/polygon-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "polygon-ecosystem-intel",
+      "description": "Use when you need Polygon PoS ecosystem size and structure: live Polygon chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Polygon DeFi protocols by Polygon TVL (Polymarket, Aave V3, QuickSwap, Uniswap and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "polygon",
+        "pol",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/polygon-yields-stablecoins",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/polygon-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "polygon-ecosystem-intel",
+      "description": "Use when you need Polygon stablecoin flows and yields: live Polygon stablecoin supply breakdown (USDC, USDT, pUSD, DAI, PYUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Polygon DeFi yield pools (Aave V3, QuickSwap, Uniswap, BlackRock BUIDL, Spiko and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "polygon",
+        "pol",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/soneium-ecosystem-brief",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/soneium-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "soneium-ecosystem-intel",
+      "description": "Use when you need a Soneium ecosystem call: structured agent brief combining the Soneium capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Soneium yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "soneium",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/soneium-tvl-protocols",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/soneium-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "soneium-ecosystem-intel",
+      "description": "Use when you need Soneium ecosystem size and structure: live Soneium chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Soneium DeFi protocols by Soneium TVL (Startale USD, Uniswap V4, Startale Earn, ipUSD, Kyo Finance and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'Soneium' verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "soneium",
+        "sony-l2",
+        "superchain",
+        "tvl",
+        "defi"
+      ]
+    },
+    {
+      "url": "https://cex-dex-spread-intel.onrender.com/v1/soneium-yields-stablecoins",
+      "service": "cex-dex-spread-intel.onrender.com",
+      "path": "/v1/soneium-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "soneium-ecosystem-intel",
+      "description": "Use when you need Soneium stablecoin flows and yields: live Soneium stablecoin supply breakdown (USDSC, USDC, USDT, USR) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDSC/USDC/USDT dominance; top Soneium DeFi yield pools (TVL >= $1M plus largest_soneium_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups (empty with a data_note while DefiLlama lists no Soneium pools), with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "soneium",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usdsc"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/base-ecosystem-brief",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/base-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "base-ecosystem-intel",
+      "description": "Use when you need a Base ecosystem call: structured agent brief combining Base TVL rank and top protocols, stablecoin supply and capital-flow signal, top Base yield pools, live Base gas, and live PayAI x402 Bazaar agent-economy stats (indexed x402 resource count), with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "base",
+        "ecosystem",
+        "x402",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/base-tvl-protocols",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/base-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "base-ecosystem-intel",
+      "description": "Use when you need Base ecosystem size and structure: live Base chain TVL, global TVL rank and share of all DeFi TVL; top Base DeFi protocols by Base TVL with category, 1d/7d change and share; protocol concentration (HHI + top-3 share) and category breakdown; live Base block height and gas price (gwei) with estimated ERC-20 transfer cost in USD. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "base",
+        "tvl",
+        "defi",
+        "protocols",
+        "gas"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/base-yields-stablecoins",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/base-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "base-ecosystem-intel",
+      "description": "Use when you need Base stablecoin flows and yields: live Base stablecoin supply breakdown (USDC, USDbC, DAI, EURC, USDT, USDe and others) with total supply, 1d/7d/30d change, net flows and USDC dominance; top Base DeFi yield pools (Morpho, Aave V3, Aerodrome, Uniswap V3 and others, TVL >= $1M) by TVL and top stablecoin pools by APY, plus per-project rollups. No query parameters required",
+      "tags": [
+        "base",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/blast-ecosystem-brief",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/blast-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "blast-ecosystem-intel",
+      "description": "Use when you need a Blast ecosystem call: structured agent brief combining the Blast capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDB/USDC/USDT dominance, and top Blast yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "blast",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/blast-tvl-protocols",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/blast-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "blast-ecosystem-intel",
+      "description": "Use when you need Blast ecosystem size and structure: live Blast chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Blast DeFi protocols by Blast TVL (Thruster, Juice Finance, Ambient and others when tracked) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "blast",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/blast-yields-stablecoins",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/blast-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "blast-ecosystem-intel",
+      "description": "Use when you need Blast stablecoin flows and yields: live Blast stablecoin supply breakdown (USDB, USDC, USDT, USDe, frxUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDB/USDC/USDT dominance; top Blast DeFi yield pools (TVL >= $1M plus the largest Blast pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "blast",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usdb"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/gas-and-pools",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/gas-and-pools",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "base-onchain",
+      "pack": "clearca-base-intel",
+      "description": "Use when you need current Base network conditions: latest block, gas price, base and priority fees, top Base WETH/stable DEX pools with WETH/USD prices, liquidity and cross-pool spread.",
+      "tags": [
+        "base",
+        "gas",
+        "dex",
+        "prices"
+      ]
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/token-check",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/token-check",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "base-onchain",
+      "pack": "clearca-base-intel",
+      "description": "Use when you need to vet a Base token before trading or accepting it: live bytecode, ERC-20 metadata, owner/proxy, Sourcify verification, DexScreener liquidity/volume/pair age, GoPlus and honeypot.is flags, and a risk level. Query: address=0x...",
+      "tags": [
+        "base",
+        "token",
+        "risk",
+        "honeypot"
+      ],
+      "example_query_params": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      }
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com/v1/wallet-profile",
+      "service": "clearca-base-intel.onrender.com",
+      "path": "/v1/wallet-profile",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "base-onchain",
+      "pack": "clearca-base-intel",
+      "description": "Use when you need a quick live profile of a Base address: ETH, USDC and WETH balances, transaction count, contract vs EOA (incl. EIP-7702 delegation), and Basename/ENS if any. Query: address=0x...",
+      "tags": [
+        "base",
+        "wallet",
+        "balances"
+      ],
+      "example_query_params": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      }
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/berachain-ecosystem-brief",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/berachain-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "berachain-ecosystem-intel",
+      "description": "Use when you need a Berachain ecosystem call: structured agent brief combining the Berachain capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and HONEY/USDC/USDT dominance, and top Berachain yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "berachain",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/berachain-tvl-protocols",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/berachain-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "berachain-ecosystem-intel",
+      "description": "Use when you need Berachain ecosystem size and structure: live Berachain chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Berachain DeFi protocols by Berachain TVL (Kodiak Islands, Kodiak V3, Infrared Finance, BEND, Dolomite, Concrete and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "berachain",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/berachain-yields-stablecoins",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/berachain-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "berachain-ecosystem-intel",
+      "description": "Use when you need Berachain stablecoin flows and yields: live Berachain stablecoin supply breakdown (HONEY, USDC, USDT, USDe, USDA and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and HONEY/USDC/USDT dominance; top Berachain DeFi yield pools (Concrete, Dolomite, Infrared, Kodiak, BEX, Bend, Beraborrow and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "berachain",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/market-microstructure",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/market-microstructure",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "derivatives-microstructure",
+      "pack": "crypto-oi-orderbook-intel",
+      "description": "Use when you want one combined microstructure read for a crypto perpetual: cross-venue open interest, L2 orderbook depth and imbalance, funding rates, mark/index basis, and a crowding (crowded_long / crowded_short / balanced) plus liquidity (thin / moderate / deep) signal with reasons. Optional query: symbol=BTC",
+      "tags": [
+        "microstructure",
+        "open-interest",
+        "orderbook",
+        "funding",
+        "crowding"
+      ],
+      "example_query_params": {
+        "symbol": "BTC"
+      }
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/near-ecosystem-brief",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/near-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "near-ecosystem-intel",
+      "description": "Use when you need a Near ecosystem call: structured agent brief combining the Near capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Near yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "near",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/near-tvl-protocols",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/near-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "near-ecosystem-intel",
+      "description": "Use when you need Near ecosystem size and structure: live Near chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Near DeFi protocols by Near TVL (Rhea Lend, Meta Pool Near, RHEA LST, LiNEAR Protocol, Rhea Dex, KAIO and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "near",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/near-yields-stablecoins",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/near-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "near-ecosystem-intel",
+      "description": "Use when you need Near stablecoin flows and yields: live Near stablecoin supply breakdown (USDC, USDT, USN, DAI, FRAX, TUSD, BUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Near DeFi yield pools (TVL >= $1M plus the largest Near pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "near",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usn"
+      ]
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/oi-leaderboard",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/oi-leaderboard",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "derivatives-microstructure",
+      "pack": "crypto-oi-orderbook-intel",
+      "description": "Use when you need live cross-venue crypto perpetual open interest: open interest (USD), 24h volume (USD), OI/volume ratio, mark/index basis (bps) and funding across Hyperliquid, dYdX v4, Gate, Bitget and KuCoin, aggregated per symbol and ranked by total open interest, with per-venue breakdown and venue OI share. Optional query: symbols=BTC,ETH  limit=25",
+      "tags": [
+        "open-interest",
+        "perpetuals",
+        "derivatives",
+        "hyperliquid",
+        "crypto"
+      ],
+      "example_query_params": {
+        "limit": 25
+      }
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com/v1/orderbook-imbalance",
+      "service": "crypto-oi-orderbook-intel.onrender.com",
+      "path": "/v1/orderbook-imbalance",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "derivatives-microstructure",
+      "pack": "crypto-oi-orderbook-intel",
+      "description": "Use when you need live L2 orderbook liquidity and imbalance for a crypto perpetual: bid/ask depth (USD) within 0.1%, 0.5% and 1.0% of mid-price, bid/ask imbalance ratio (bid - ask) / (bid + ask), top-of-book spread in bps, and cross-venue mid-price divergence across Hyperliquid, Gate, Bitget and KuCoin. Optional query: symbol=BTC",
+      "tags": [
+        "orderbook",
+        "imbalance",
+        "liquidity",
+        "depth",
+        "microstructure"
+      ],
+      "example_query_params": {
+        "symbol": "BTC"
+      }
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/algorand-ecosystem-brief",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/algorand-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "algorand-ecosystem-intel",
+      "description": "Use when you need an Algorand ecosystem call: structured agent brief combining the Algorand capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Algorand yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "algorand",
+        "algo",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/algorand-tvl-protocols",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/algorand-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "algorand-ecosystem-intel",
+      "description": "Use when you need Algorand ecosystem size and structure: live Algorand chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Algorand DeFi protocols by Algorand TVL (Lofty, Reti Pooling, xALGO Liquid Staking, Folks Finance Lending, Tinyman, Meld Gold and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "algorand",
+        "algo",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/algorand-yields-stablecoins",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/algorand-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "algorand-ecosystem-intel",
+      "description": "Use when you need Algorand stablecoin flows and yields: live Algorand stablecoin supply breakdown (USDC, USDT, EURQ, STBL, EURS, WAD, EURE, EURD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Algorand DeFi yield pools (TVL >= $1M plus the largest Algorand pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "algorand",
+        "algo",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/futures-basis",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/futures-basis",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "options-volatility",
+      "pack": "crypto-options-vol-intel",
+      "description": "Use when you need the live crypto futures basis curve: Deribit dated futures with exact days-to-expiry, mark price, raw basis % vs index, annualized basis APR %, open interest USD and 24h volume; perpetual mark, basis and funding (8h and annualized); front-month basis, calendar spreads and contango/backwardation curve shape. Optional query: currency=BTC|ETH",
+      "tags": [
+        "crypto",
+        "futures",
+        "basis",
+        "contango",
+        "funding"
+      ],
+      "example_query_params": {
+        "currency": "BTC"
+      }
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/iv-surface",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/iv-surface",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "options-volatility",
+      "pack": "crypto-options-vol-intel",
+      "description": "Use when you need live crypto implied volatility: Deribit DVOL index with 24h/7d change and range, spot index price, ATM IV term structure across every listed expiry, 25-delta call/put IV and put-minus-call skew, 25-delta butterfly, 10% OTM put-vs-call skew, and per-expiry call/put open interest. Optional query: currency=BTC|ETH",
+      "tags": [
+        "crypto",
+        "options",
+        "implied-volatility",
+        "dvol",
+        "skew"
+      ],
+      "example_query_params": {
+        "currency": "BTC"
+      }
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/linea-ecosystem-brief",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/linea-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "linea-ecosystem-intel",
+      "description": "Use when you need a Linea ecosystem call: structured agent brief combining the Linea capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT/MUSD dominance, and top Linea yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "linea",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/linea-tvl-protocols",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/linea-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "linea-ecosystem-intel",
+      "description": "Use when you need Linea ecosystem size and structure: live Linea chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Linea DeFi protocols by Linea TVL (Renzo, Deri V4, Aave V3, Uniswap V4, Stargate V1 and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "linea",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/linea-yields-stablecoins",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/linea-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "linea-ecosystem-intel",
+      "description": "Use when you need Linea stablecoin flows and yields: live Linea stablecoin supply breakdown (USDC, USDT, MUSD, DAI, USDe, USDL and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT/MUSD dominance; top Linea DeFi yield pools (ether.fi, Aave V3, Etherex, Lynex, Stargate, Euler and others; TVL >= $1M plus the largest Linea pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "linea",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://crypto-options-vol-intel.onrender.com/v1/options-flow-summary",
+      "service": "crypto-options-vol-intel.onrender.com",
+      "path": "/v1/options-flow-summary",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "options-volatility",
+      "pack": "crypto-options-vol-intel",
+      "description": "Use when you need crypto options positioning: total call vs put open interest and 24h volume, put/call OI and volume ratios, per-expiry breakdown with max pain, top OI strikes (gamma magnets), DVOL, IV term-structure shape, front-month futures basis, plus a combined BTC+ETH view and per-currency comparison. Optional query: currency=BTC|ETH",
+      "tags": [
+        "crypto",
+        "options",
+        "open-interest",
+        "put-call-ratio",
+        "max-pain"
+      ],
+      "example_query_params": {
+        "currency": "BTC"
+      }
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/aptos-ecosystem-brief",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/aptos-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "aptos-ecosystem-intel",
+      "description": "Use when you need an Aptos ecosystem call: structured agent brief combining the Aptos capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Aptos yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "aptos",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/aptos-tvl-protocols",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/aptos-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "aptos-ecosystem-intel",
+      "description": "Use when you need Aptos ecosystem size and structure: live Aptos chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Aptos DeFi protocols by Aptos TVL (Decibel, KAIO, Echelon Market, Amnis Finance, Hyperion, Thala and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "aptos",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/aptos-yields-stablecoins",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/aptos-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "aptos-ecosystem-intel",
+      "description": "Use when you need Aptos stablecoin flows and yields: live Aptos stablecoin supply breakdown (USDT, USDC, USD1, USDCBL, MOD, frxUSD) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Aptos DeFi yield pools (Aries Markets, Amnis Finance, Thala, Echelon, Hyperion, Merkle Trade and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "aptos",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/market-regime-brief",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/market-regime-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "market-regime-sentiment",
+      "pack": "crypto-sentiment-regime-intel",
+      "description": "Use when you need a crypto market regime call: structured agent brief combining sentiment, dominance, sector rotation and stablecoin/TVL liquidity momentum, classifying the regime as risk-on, risk-off, btc-dominance-squeeze, alt-rotation or neutral-chop with numeric regime score, confidence, component signals and actionable positioning signals. No query parameters required",
+      "tags": [
+        "crypto",
+        "regime",
+        "risk-on",
+        "risk-off",
+        "brief"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/sector-rotation",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/sector-rotation",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "market-regime-sentiment",
+      "pack": "crypto-sentiment-regime-intel",
+      "description": "Use when you need crypto sector rotation: market-cap-weighted 24h and 7d performance of L1, L2, DeFi, AI, Meme and RWA bellwether baskets plus Stablecoins (supply change), 24h/7d rankings, rotation leader and laggard, top-bottom spread, breadth, best/worst constituents, category market caps, and alt sectors vs BTC relative strength. No query parameters required",
+      "tags": [
+        "crypto",
+        "sectors",
+        "rotation",
+        "altcoins",
+        "narratives"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/sentiment-dominance",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/sentiment-dominance",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "market-regime-sentiment",
+      "pack": "crypto-sentiment-regime-intel",
+      "description": "Use when you need live crypto sentiment and dominance: Fear & Greed index (current value, classification, 7d and 30d deltas and trend, 7d/30d averages, 30d min/max), BTC, ETH and stablecoin dominance, total crypto market cap and 24h momentum, stablecoin supply momentum (24h/7d/30d) and DeFi TVL momentum. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "crypto",
+        "sentiment",
+        "fear-and-greed",
+        "dominance",
+        "market-cap"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/worldchain-ecosystem-brief",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/worldchain-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "worldchain-ecosystem-intel",
+      "description": "Use when you need a World Chain ecosystem call: structured agent brief combining the World Chain capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top World Chain yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "world-chain",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/worldchain-tvl-protocols",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/worldchain-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "worldchain-ecosystem-intel",
+      "description": "Use when you need World Chain ecosystem size and structure: live World Chain chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top World Chain DeFi protocols by World Chain TVL (Morpho Blue, Re7 Labs, Uniswap V3/V4/V2, Credit and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'World Chain' verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "world-chain",
+        "worldcoin",
+        "optimism-superchain",
+        "tvl",
+        "defi"
+      ]
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com/v1/worldchain-yields-stablecoins",
+      "service": "crypto-sentiment-regime-intel.onrender.com",
+      "path": "/v1/worldchain-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "worldchain-ecosystem-intel",
+      "description": "Use when you need World Chain stablecoin flows and yields: live World Chain stablecoin supply breakdown (USDC, EURC, WBRL and other local-currency stables) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top World Chain DeFi yield pools (TVL >= $1M plus largest_worldchain_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "world-chain",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usdc"
+      ]
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/bsc-ecosystem-brief",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/bsc-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "bsc-ecosystem-intel",
+      "description": "Use when you need a BNB Smart Chain (BSC) ecosystem call: structured agent brief combining the BSC capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDC dominance, and top BSC yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "bsc",
+        "bnb-chain",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/bsc-tvl-protocols",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/bsc-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "bsc-ecosystem-intel",
+      "description": "Use when you need BNB Smart Chain (BSC) ecosystem size and structure: live BSC chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top BSC DeFi protocols by BSC TVL (PancakeSwap, Venus, Lista DAO, Gauntlet, Binance staked ETH, Aave V3 and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "bsc",
+        "bnb-chain",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/bsc-yields-stablecoins",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/bsc-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "bsc-ecosystem-intel",
+      "description": "Use when you need BSC stablecoin flows and yields: live BSC stablecoin supply breakdown (USDT, USDC, U, USD1, USDX, BUSD, FDUSD, DAI, USDD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDC dominance; top BSC DeFi yield pools (PancakeSwap, Venus, Lista DAO, Pendle, Aave V3, Uniswap V3 and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "bsc",
+        "bnb-chain",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/dex-volume-leaders",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/dex-volume-leaders",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "defi-fundamentals",
+      "pack": "defi-fees-dex-intel",
+      "description": "Use when you need live DEX spot volume leaders: 24h/7d/30d volume per DEX, market share %, 1d/7d/1m change, momentum, parent-protocol aggregation (e.g. Uniswap V2+V3+V4), top chains by 24h volume, and top 1d gainers. Optional query: chain=Base  limit=30",
+      "tags": [
+        "dex",
+        "volume",
+        "market-share",
+        "defi",
+        "defillama"
+      ],
+      "example_query_params": {
+        "limit": 30
+      }
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/fee-efficiency-screen",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/fee-efficiency-screen",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "defi-fundamentals",
+      "pack": "defi-fees-dex-intel",
+      "description": "Use when you want a DeFi valuation / capital-efficiency screen: protocols joined across fees, revenue, TVL, token market cap and DEX volume, ranked by annualized fees/TVL yield, with revenue/TVL yield, P/F (mcap / annualized fees) and P/S (mcap / annualized revenue) multiples, take rate and 7d momentum, plus lowest P/F and P/S lists. Optional query: min_tvl_usd=10000000  limit=30",
+      "tags": [
+        "defi",
+        "valuation",
+        "pf-ratio",
+        "ps-ratio",
+        "capital-efficiency"
+      ],
+      "example_query_params": {
+        "limit": 30,
+        "min_tvl_usd": 10000000
+      }
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/protocol-revenue",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/protocol-revenue",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "defi-fundamentals",
+      "pack": "defi-fees-dex-intel",
+      "description": "Use when you need live DeFi protocol fundamentals: 24h/7d/30d fees and protocol revenue per protocol, revenue-to-fee take rate, 1d/7d/1m fee and revenue change, 7d momentum, annualized run-rate, plus market totals and top categories by fees. Optional query: chain=Base  category=Lending  limit=30",
+      "tags": [
+        "defi",
+        "fees",
+        "revenue",
+        "fundamentals",
+        "defillama"
+      ],
+      "example_query_params": {
+        "limit": 30
+      }
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/stellar-ecosystem-brief",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/stellar-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "stellar-ecosystem-intel",
+      "description": "Use when you need a Stellar ecosystem call: structured agent brief combining the Stellar capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Stellar yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "stellar",
+        "xlm",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/stellar-tvl-protocols",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/stellar-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "stellar-ecosystem-intel",
+      "description": "Use when you need Stellar ecosystem size and structure: live Stellar chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Stellar DeFi protocols by Stellar TVL (Upshift, Stellar DeFi Hub, Blend Pools V2, Gami Labs, Aquarius Stellar, DeFindex, Sushi Stellar and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "stellar",
+        "xlm",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com/v1/stellar-yields-stablecoins",
+      "service": "defi-fees-dex-intel.onrender.com",
+      "path": "/v1/stellar-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "stellar-ecosystem-intel",
+      "description": "Use when you need Stellar stablecoin flows and yields: live Stellar stablecoin supply breakdown (USDC, PYUSD, MGUSD, YLDS, EURCV, EURC, EURS and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Stellar DeFi yield pools (TVL >= $1M plus the largest Stellar pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "stellar",
+        "xlm",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/cardano-ecosystem-brief",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/cardano-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "cardano-ecosystem-intel",
+      "description": "Use when you need a Cardano ecosystem call: structured agent brief combining the Cardano capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Cardano yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "cardano",
+        "ada",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/cardano-tvl-protocols",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/cardano-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "cardano-ecosystem-intel",
+      "description": "Use when you need Cardano ecosystem size and structure: live Cardano chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Cardano DeFi protocols by Cardano TVL (Minswap, Dano Finance, SundaeSwap, Indigo, Djed, Surf Lending, FluidTokens and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "cardano",
+        "ada",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/cardano-yields-stablecoins",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/cardano-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "cardano-ecosystem-intel",
+      "description": "Use when you need Cardano stablecoin flows and yields: live Cardano stablecoin supply breakdown (USDM, DJED, iUSD, USDA, USDrf, USDC and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Cardano DeFi yield pools (TVL >= $1M plus the largest Cardano pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "cardano",
+        "ada",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/defi-yields",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/defi-yields",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "defi-yields-funding",
+      "pack": "defi-funding-yield-intel",
+      "description": "Use when you need the best live DeFi yields on a chain (default Base): DefiLlama yield pools filtered by chain, minimum TVL, stablecoin-only and project, ranked by APY with base/reward APY breakdown, 30d mean APY, TVL, project, symbol, exposure and IL risk. Optional query: chain=Base  min_tvl=1000000  stablecoin_only=false  limit=20  project=aave-v3",
+      "tags": [
+        "defi",
+        "yields",
+        "apy",
+        "base",
+        "defillama"
+      ],
+      "example_query_params": {
+        "chain": "Base",
+        "limit": 20,
+        "min_tvl": 1000000,
+        "stablecoin_only": false
+      }
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/funding-arb",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/funding-arb",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "defi-yields-funding",
+      "pack": "defi-funding-yield-intel",
+      "description": "Use when you need live perpetual futures funding rates and cross-venue funding-rate arbitrage: normalized 8h and annualized funding APRs across Hyperliquid, dYdX v4, Gate, Bitget and KuCoin, ranked long/short venue pairs by funding spread, plus top positive/negative funding markets. Optional query: symbols=BTC,ETH  min_venues=2  min_volume_usd=1000000  limit=20",
+      "tags": [
+        "funding",
+        "perpetuals",
+        "arbitrage",
+        "hyperliquid",
+        "defi"
+      ],
+      "example_query_params": {
+        "limit": 20,
+        "symbols": "BTC,ETH,SOL"
+      }
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/sonic-ecosystem-brief",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/sonic-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "sonic-ecosystem-intel",
+      "description": "Use when you need a Sonic ecosystem call: structured agent brief combining the Sonic capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Sonic yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "sonic",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/sonic-tvl-protocols",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/sonic-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "sonic-ecosystem-intel",
+      "description": "Use when you need Sonic ecosystem size and structure: live Sonic chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Sonic DeFi protocols by Sonic TVL (Beets, Spectra, Aave V3, Silo, Shadow Exchange and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "sonic",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/sonic-yields-stablecoins",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/sonic-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "sonic-ecosystem-intel",
+      "description": "Use when you need Sonic stablecoin flows and yields: live Sonic stablecoin supply breakdown (USDC, scUSD, frxUSD, USSD, ftUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Sonic DeFi yield pools (Beets, Silo, Shadow, Aave V3, Pendle, Rings, Euler, Trevee and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "sonic",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com/v1/yield-arb-snapshot",
+      "service": "defi-funding-yield-intel.onrender.com",
+      "path": "/v1/yield-arb-snapshot",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "defi-yields-funding",
+      "pack": "defi-funding-yield-intel",
+      "description": "Use when you want one combined market snapshot for yield and carry strategies: top Base stablecoin yields, top cross-venue perpetual funding-rate arb pairs, highest/lowest funding markets, and a ranked delta-neutral carry summary (stablecoin yield + short perp, or long/short perp across venues). Optional query: limit=10  min_tvl=1000000",
+      "tags": [
+        "defi",
+        "yields",
+        "funding",
+        "carry",
+        "delta-neutral"
+      ],
+      "example_query_params": {
+        "limit": 10
+      }
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/avalanche-ecosystem-brief",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/avalanche-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "avalanche-ecosystem-intel",
+      "description": "Use when you need an Avalanche ecosystem call: structured agent brief combining the Avalanche capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Avalanche yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "avalanche",
+        "avax",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/avalanche-tvl-protocols",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/avalanche-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "avalanche-ecosystem-intel",
+      "description": "Use when you need Avalanche ecosystem size and structure: live Avalanche chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Avalanche DeFi protocols by Avalanche TVL (Aave V3, Aave V4, Benqi, Grove Finance, Avant and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "avalanche",
+        "avax",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/avalanche-yields-stablecoins",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/avalanche-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "avalanche-ecosystem-intel",
+      "description": "Use when you need Avalanche stablecoin flows and yields: live Avalanche stablecoin supply breakdown (USDe, USDT, USDC, avUSD, USP, DAI, AUSD, GHO, EURC and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Avalanche DeFi yield pools (Aave, Benqi, BlackRock BUIDL, Centrifuge, Avant, Pharaoh and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "avalanche",
+        "avax",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/borrow-stress-brief",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/borrow-stress-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "defi-lending",
+      "pack": "defi-lending-liq-intel",
+      "description": "Use when you need a DeFi lending stress brief: overall 0-100 lending stress score and level with components, aggregate utilization, borrow-cost spikes, 1d supply APY jumps, kink-zone pool count and borrowed/supplied USD at risk, top stressed pools, top stablecoin carry signals, de-risk signals, per-protocol breakdown and a structured agent summary. Optional chain and/or protocol (omitted = market-wide). No query parameters required",
+      "tags": [
+        "defi",
+        "lending",
+        "stress",
+        "borrow-cost",
+        "liquidation-risk"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/lending-rates-top",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/lending-rates-top",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "defi-lending",
+      "pack": "defi-lending-liq-intel",
+      "description": "Use when you need current DeFi lending rates: top supply APYs, top and cheapest borrow APYs, net borrow-supply spread, TVL, total supplied/borrowed, available liquidity and utilization across major lending protocols (Aave, Morpho, Compound, Spark, Venus, Kamino, Euler, Fluid...) and chains, plus per protocol/chain aggregates and a market summary. Optional chain, protocol, symbol, min_tvl_usd (default 1000000), limit (default 25). No query parameters required",
+      "tags": [
+        "defi",
+        "lending",
+        "apy",
+        "borrow-rates",
+        "supply-rates"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/monad-ecosystem-brief",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/monad-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "monad-ecosystem-intel",
+      "description": "Use when you need a Monad ecosystem call: structured agent brief combining the Monad capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Monad yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "monad",
+        "monad-network",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/monad-tvl-protocols",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/monad-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "monad-ecosystem-intel",
+      "description": "Use when you need Monad ecosystem size and structure: live Monad chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Monad DeFi protocols by Monad TVL (Aave V3, Euler V2, Curvance, Valos, Morpho Blue and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'Monad' verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "monad",
+        "monad-network",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/monad-yields-stablecoins",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/monad-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "monad-ecosystem-intel",
+      "description": "Use when you need Monad stablecoin flows and yields: live Monad stablecoin supply breakdown (USDC, USDe, rwaUSDi, M, MUSD, AUSD, USDT and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT/AUSD dominance; top Monad DeFi yield pools (TVL >= $1M plus largest_monad_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "monad",
+        "monad-network",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com/v1/utilization-spikes",
+      "service": "defi-lending-liq-intel.onrender.com",
+      "path": "/v1/utilization-spikes",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "defi-lending",
+      "pack": "defi-lending-liq-intel",
+      "description": "Use when you need DeFi lending utilization and liquidity risk: pools at high utilization approaching kink / borrow rate-spike thresholds, ranked by utilization % and by a 0-100 borrow stress score, with utilization zone (elevated / kink / critical), borrow APY vs median, withdrawable liquidity before 100% utilization, and counts and TVL per utilization zone. Optional min_utilization_pct (default 80), min_tvl_usd (default 500000), limit (default 25), chain, protocol. No query parameters required",
+      "tags": [
+        "defi",
+        "lending",
+        "utilization",
+        "liquidity-risk",
+        "kink"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/active-dao-votes",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/active-dao-votes",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "security-governance",
+      "pack": "defi-security-gov-intel",
+      "description": "Use when you need live DAO governance votes from Snapshot across Aave, Arbitrum, Uniswap, Lido, ENS and Optimism: active proposals with title, space, start/end timestamps, time remaining, choices with scores and shares, quorum, voter count, leading choice, body excerpt and link; per-space counts, and recent closed proposals for context when few are active. Optional space/dao filter, state (active, pending, closed, all), limit (default 25). No query parameters required",
+      "tags": [
+        "dao",
+        "governance",
+        "snapshot",
+        "proposals",
+        "votes"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/fantom-ecosystem-brief",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/fantom-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "fantom-ecosystem-intel",
+      "description": "Use when you need a Fantom ecosystem call: structured agent brief combining the Fantom capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Fantom yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "fantom",
+        "ftm",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/fantom-tvl-protocols",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/fantom-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "fantom-ecosystem-intel",
+      "description": "Use when you need Fantom ecosystem size and structure: live Fantom chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Fantom DeFi protocols by Fantom TVL (SpookySwap V2, SpiritSwap AMM, Beets DEX, Liquid Driver, Yearn Finance and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. Sonic (Fantom successor) is a separate DefiLlama chain and excluded. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "fantom",
+        "ftm",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/fantom-yields-stablecoins",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/fantom-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "fantom-ecosystem-intel",
+      "description": "Use when you need Fantom stablecoin flows and yields: live Fantom stablecoin supply breakdown (FUSD, FRAX, USDC, TOR, USDT, DAI and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Fantom DeFi yield pools (TVL >= $1M plus largest_fantom_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "fantom",
+        "ftm",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/protocol-risk-brief",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/protocol-risk-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "security-governance",
+      "pack": "defi-security-gov-intel",
+      "description": "Use when you need a protocol risk brief combining DefiLlama historical hack exposure (all-time / 365d / 90d incidents and losses, last and largest incident, techniques, recent incidents) with live Snapshot governance (active, pending and recently closed proposals), market-wide context, a transparent heuristic 0-100 risk score with factors, and a structured agent brief. Optional protocol (e.g. aave, uniswap, arbitrum, curve); omitted = market-wide DeFi security and governance brief. No query parameters required",
+      "tags": [
+        "defi",
+        "security",
+        "risk-brief",
+        "governance",
+        "protocol-risk"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/recent-hacks",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/recent-hacks",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "security-governance",
+      "pack": "defi-security-gov-intel",
+      "description": "Use when you need recent DeFi hacks and exploits from DefiLlama: incident list with date, protocol, USD lost, chains, classification, technique, target type, bridge-hack and returned-funds flags and description; window totals (incidents, total lost, returned, median loss, bridge hacks, last 7 days, largest incident) and breakdowns by technique, classification, chain and target type. Optional days (default 90), chain, technique, limit (default 25). No query parameters required",
+      "tags": [
+        "defi",
+        "security",
+        "hacks",
+        "exploits",
+        "defillama"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/zksync-ecosystem-brief",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/zksync-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "zksync-ecosystem-intel",
+      "description": "Use when you need a zkSync Era ecosystem call: structured agent brief combining the zkSync Era capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top zkSync Era yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "zksync",
+        "zksync-era",
+        "ecosystem",
+        "brief"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/zksync-tvl-protocols",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/zksync-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "zksync-ecosystem-intel",
+      "description": "Use when you need zkSync Era ecosystem size and structure: live zkSync Era chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top zkSync Era DeFi protocols by zkSync Era TVL (SyncSwap, Koi Finance, SpaceFi and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "zksync",
+        "zksync-era",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com/v1/zksync-yields-stablecoins",
+      "service": "defi-security-gov-intel.onrender.com",
+      "path": "/v1/zksync-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "zksync-ecosystem-intel",
+      "description": "Use when you need zkSync Era stablecoin flows and yields: live zkSync Era stablecoin supply breakdown (USDC, USDT, zkUSD, DAI, BUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top zkSync Era DeFi yield pools (zkSwap, Symbiosis, PancakeSwap and others; TVL >= $1M plus the largest zkSync Era pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "zksync",
+        "zksync-era",
+        "stablecoins",
+        "yields"
+      ]
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/hedera-ecosystem-brief",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/hedera-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "hedera-ecosystem-intel",
+      "description": "Use when you need a Hedera ecosystem call: structured agent brief combining the Hedera capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Hedera yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "hedera",
+        "hbar",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/hedera-tvl-protocols",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/hedera-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "hedera-ecosystem-intel",
+      "description": "Use when you need Hedera ecosystem size and structure: live Hedera chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Hedera DeFi protocols by Hedera TVL (Stader, SaucerSwap V2, SaucerSwap V1, Kea Credit, HbarSuite, ICHI and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "hedera",
+        "hbar",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/hedera-yields-stablecoins",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/hedera-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "hedera-ecosystem-intel",
+      "description": "Use when you need Hedera stablecoin flows and yields: live Hedera stablecoin supply breakdown (USDC, USDT, XSGD, AUDD, HCHF and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Hedera DeFi yield pools (TVL >= $1M plus the largest Hedera pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "hedera",
+        "hbar",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/pair-due-diligence",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/pair-due-diligence",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "dex-token-risk",
+      "pack": "dex-token-risk-intel",
+      "description": "Use when you need a full token due-diligence report before trading: DexScreener liquidity across the top pairs (TVL, 24h volume, buys/sells, FDV, market cap, pair age, DEX venues, FDV/liquidity) plus GoPlus token security flags, combined into contract and liquidity risk scores and a composite rug-risk verdict with key reasons. Optional query: chain (default base), address (default Base AERO 0x9401...8631)",
+      "tags": [
+        "crypto",
+        "dex",
+        "due-diligence",
+        "liquidity",
+        "rug-risk"
+      ],
+      "example_query_params": {
+        "chain": "base",
+        "address": "0x940181a94a35a4569e4529a3cdfb74e38fd98631"
+      }
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/scroll-ecosystem-brief",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/scroll-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "scroll-ecosystem-intel",
+      "description": "Use when you need a Scroll ecosystem call: structured agent brief combining the Scroll capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Scroll yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "scroll",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/scroll-tvl-protocols",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/scroll-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "scroll-ecosystem-intel",
+      "description": "Use when you need Scroll ecosystem size and structure: live Scroll chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Scroll DeFi protocols by Scroll TVL (Aave V3, Ambient, SyncSwap, Tranchess Yield, iZiSwap and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "scroll",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/scroll-yields-stablecoins",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/scroll-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "scroll-ecosystem-intel",
+      "description": "Use when you need Scroll stablecoin flows and yields: live Scroll stablecoin supply breakdown (USDT, USDC, USDQ, DAI, USDe and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Scroll DeFi yield pools (ether.fi, Compound V3, Symbiosis and others; TVL >= $1M plus the largest Scroll pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "scroll",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/token-security",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/token-security",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "dex-token-risk",
+      "pack": "dex-token-risk-intel",
+      "description": "Use when you need a token rug-risk / honeypot check: GoPlus Security contract flags (honeypot, cannot sell all, buy/sell/transfer tax, open source, proxy, mintable, owner and renounced status, hidden owner, balance-changing owner, pausable, blacklist, modifiable tax), holder concentration, LP lock share, plus a computed 0-100 risk score, risk level and plain-English summary, with DexScreener liquidity context. Optional query: chain (default base), address (default Base WETH 0x4200...0006)",
+      "tags": [
+        "crypto",
+        "dex",
+        "token-security",
+        "rug-risk",
+        "honeypot"
+      ],
+      "example_query_params": {
+        "chain": "base",
+        "address": "0x4200000000000000000000000000000000000006"
+      }
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com/v1/trending-boosts",
+      "service": "dex-token-risk-intel.onrender.com",
+      "path": "/v1/trending-boosts",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "dex-token-risk",
+      "pack": "dex-token-risk-intel",
+      "description": "Use when you need currently trending DEX tokens: DexScreener top and latest boosted tokens merged and ranked, enriched with live price, top-pair and total liquidity, 24h volume, price change, 24h buys/sells, FDV, market cap, pair age, DEX venue and quick risk warnings (thin liquidity, very new pair, crash). Optional query: chain (filter), limit (default 15, max 30)",
+      "tags": [
+        "crypto",
+        "dex",
+        "trending",
+        "boosts",
+        "dexscreener"
+      ],
+      "example_query_params": {
+        "limit": 15
+      }
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/cronos-ecosystem-brief",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/cronos-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "cronos-ecosystem-intel",
+      "description": "Use when you need a Cronos ecosystem call: structured agent brief combining the Cronos capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT/DAI dominance, and top Cronos yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "cronos",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/cronos-tvl-protocols",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/cronos-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "cronos-ecosystem-intel",
+      "description": "Use when you need Cronos ecosystem size and structure: live Cronos chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Cronos DeFi protocols by Cronos TVL (VVS Standard, Crypto.com Liquid Staking, Veno Finance, Tectonic, VVS Flawless, MM Finance and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "cronos",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/cronos-yields-stablecoins",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/cronos-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "cronos-ecosystem-intel",
+      "description": "Use when you need Cronos stablecoin flows and yields: live Cronos stablecoin supply breakdown (USDC, EURC, USC, DAI and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT/DAI dominance; top Cronos DeFi yield pools (TVL >= $1M plus the largest Cronos pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "cronos",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usdc"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/eth-staking-brief",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/eth-staking-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "staking-restaking",
+      "pack": "eth-staking-lst-intel",
+      "description": "Use when you need an Ethereum staking call: structured agent brief combining LST peg dislocations (secondary-market discount/premium > 15 bps flagged as arb watch), yield leader and spread across LSTs, protocol concentration risk (HHI, Lido vs 33.3%), 7d staking flows, beacon epoch stats, a regime label, and a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "ethereum",
+        "staking",
+        "lst",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/ethereum-ecosystem-brief",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/ethereum-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "ethereum-ecosystem-intel",
+      "description": "Use when you need an Ethereum ecosystem call: structured agent brief combining the Ethereum capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDC dominance, and top Ethereum yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "ethereum",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/ethereum-tvl-protocols",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/ethereum-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "ethereum-ecosystem-intel",
+      "description": "Use when you need Ethereum ecosystem size and structure: live Ethereum chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Ethereum DeFi protocols by Ethereum TVL (Lido, Aave V3, SSV Network, Binance staked ETH, Ethena, Sky and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "ethereum",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/ethereum-yields-stablecoins",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/ethereum-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "ethereum-ecosystem-intel",
+      "description": "Use when you need Ethereum stablecoin flows and yields: live Ethereum stablecoin supply breakdown (USDT, USDC, USDe, USDS, DAI, PYUSD, RLUSD, FRAX and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDC dominance; top Ethereum DeFi yield pools (Lido, Aave V3, Ethena, Sky/Spark, Morpho, Pendle, Curve, Uniswap V3, Ether.fi and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "ethereum",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/lst-pegs-yields",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/lst-pegs-yields",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "staking-restaking",
+      "pack": "eth-staking-lst-intel",
+      "description": "Use when you need live Ethereum LST pegs and staking yields: USD prices and market ratio vs ETH for stETH, wstETH, rETH, cbETH, weETH, mETH and sfrxETH; canonical on-chain redemption rates (eth_call) for exchange-rate-accruing LSTs; secondary-market discount/premium vs redemption rate in bps with arb-watch flags (>15 bps); and current + 30d mean staking APY per LST from DefiLlama yields, with yield leader and spread. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "ethereum",
+        "staking",
+        "lst",
+        "pegs",
+        "yields"
+      ]
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com/v1/staking-share-flows",
+      "service": "eth-staking-lst-intel.onrender.com",
+      "path": "/v1/staking-share-flows",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "staking-restaking",
+      "pack": "eth-staking-lst-intel",
+      "description": "Use when you need Ethereum liquid staking / restaking market structure: TVL (USD) and estimated ETH staked, 1d/7d/30d TVL change and 7d/30d ETH-denominated flows, and market share across Lido, Binance Staked ETH, ether.fi, Rocket Pool, StakeWise, Kelp, Mantle, Coinbase, Frax and others; HHI concentration index, top-3 share, Lido share vs the 33.3% consensus threshold, and beacon chain epoch / finality stats. No query parameters required",
+      "tags": [
+        "ethereum",
+        "staking",
+        "tvl",
+        "market-share",
+        "beacon-chain"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/execution-cost-brief",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/execution-cost-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "network-fees-execution",
+      "pack": "evm-gas-blob-intel",
+      "description": "Use when you need an execution-cost brief before sending a transaction: combines live Ethereum L1 fees, the blob market and L2 fees (Base, Arbitrum, Optimism, Polygon) into a structured agent brief with a cheapest-first ranking, the recommended cheapest chain, the L1-vs-L2 savings multiple and USD savings, and the L1 execution-timing regime (low / normal / congested). Optional operation: swap (default), erc20_transfer, eth_transfer. No query parameters required",
+      "tags": [
+        "gas",
+        "execution-cost",
+        "l2",
+        "brief",
+        "fees"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/ink-ecosystem-brief",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/ink-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "ink-ecosystem-intel",
+      "description": "Use when you need an Ink ecosystem call: structured agent brief combining the Ink capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Ink yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "ink",
+        "ink-network",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/ink-tvl-protocols",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/ink-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "ink-ecosystem-intel",
+      "description": "Use when you need Ink ecosystem size and structure: live Ink chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Ink DeFi protocols by Ink TVL (Veda, Sentora Curator, Tydro, Nado Spot, Uniswap V4 and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'Ink' verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "ink",
+        "ink-network",
+        "kraken-l2",
+        "tvl",
+        "defi"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/ink-yields-stablecoins",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/ink-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "ink-ecosystem-intel",
+      "description": "Use when you need Ink stablecoin flows and yields: live Ink stablecoin supply breakdown (USDe, USDT, USDC, USDG, PYUSD, GHO and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDe/USDC/USDT/USDG dominance; top Ink DeFi yield pools (TVL >= $1M plus largest_ink_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "ink",
+        "ink-network",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/l1-gas-blobs",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/l1-gas-blobs",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "network-fees-execution",
+      "pack": "evm-gas-blob-intel",
+      "description": "Use when you need live Ethereum L1 gas and blob fees: next-block base fee (gwei), priority fee percentiles p10/p25/p50/p75/p90 over the last 10 blocks, eth_gasPrice, EIP-4844 blob base fee (gwei and wei), blob gas utilization and trend, base fee stats vs the last ~120 blocks, execution-timing regime (low / normal / congested) and estimated USD cost of an ETH transfer (21k gas), ERC-20 transfer (65k gas) and Uniswap v3 swap (150k gas). No query parameters required",
+      "tags": [
+        "ethereum",
+        "gas",
+        "gas-price",
+        "blob-fee",
+        "eip-4844"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/l2-fee-comparison",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/l2-fee-comparison",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "network-fees-execution",
+      "pack": "evm-gas-blob-intel",
+      "description": "Use when you need to compare L2 transaction costs: live gas price, base fee and priority fee on Base, Arbitrum, Optimism and Polygon, plus estimated USD cost of an ETH transfer, ERC-20 transfer and DEX swap (including L1 data fees on OP Stack chains and Arbitrum), ranked cheapest to most expensive, with the cheapest chain per operation and an Ethereum L1 reference. Optional chains filter (comma-separated). No query parameters required",
+      "tags": [
+        "l2",
+        "base",
+        "arbitrum",
+        "optimism",
+        "polygon"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/optimism-ecosystem-brief",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/optimism-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "optimism-ecosystem-intel",
+      "description": "Use when you need an Optimism ecosystem call: structured agent brief combining the Optimism capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDC dominance, and top Optimism yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "optimism",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/optimism-tvl-protocols",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/optimism-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "optimism-ecosystem-intel",
+      "description": "Use when you need Optimism ecosystem size and structure: live Optimism chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Optimism DeFi protocols by Optimism TVL (EtherFi Borrowing Market, EtherFi Cash Liquid, Nonce Capital, Veda, Aave V3, Uniswap V3 and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "optimism",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com/v1/optimism-yields-stablecoins",
+      "service": "evm-gas-blob-intel.onrender.com",
+      "path": "/v1/optimism-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "optimism-ecosystem-intel",
+      "description": "Use when you need Optimism stablecoin flows and yields: live Optimism stablecoin supply breakdown (USDT, USDC, sUSD, DAI, USDe, FRAX, crvUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDC dominance; top Optimism DeFi yield pools (Aave V3, Exactly, BlackRock BUIDL, Zerobase, Uniswap V3, Compound V3, Morpho and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "optimism",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://filingpulse-api-0s4g.onrender.com/v1/insider/recent",
+      "service": "filingpulse-api-0s4g.onrender.com",
+      "path": "/v1/insider/recent",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "sec-filings",
+      "pack": "filingpulse-api-0s4g",
+      "description": "Live SEC Form 4 insider buys & sells parsed from EDGAR XML with dollar values and executive roles. Use when an agent needs fresh insider trading activity across US public companies.",
+      "tags": [
+        "sec",
+        "edgar",
+        "insider-trading",
+        "form-4",
+        "finance"
+      ],
+      "example_query_params": {
+        "days": 7,
+        "limit": 15,
+        "buysOnly": false
+      }
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/crypto-spot-breadth",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/crypto-spot-breadth",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "macro-regime",
+      "pack": "macro-crypto-regime-intel",
+      "description": "Use when you need live crypto market breadth across 19 majors (BTC, ETH, SOL, XRP, DOGE, LINK, AAVE, SUI, AVAX, BNB, ADA, LTC, DOT, HYPE, TRX, UNI, NEAR, APT, BCH) from Coinbase, Kraken and Hyperliquid: price and 24h % change per asset, advancing vs declining %, advance/decline ratio, mean/median return, dispersion, BTC vs alts leadership, top gainers/losers, spot and perp volume leaders, a 0-100 breadth score, and Hyperliquid funding/open-interest posture. No query parameters",
+      "tags": [
+        "crypto",
+        "breadth",
+        "spot",
+        "market-regime",
+        "hyperliquid"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/injective-ecosystem-brief",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/injective-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "injective-ecosystem-intel",
+      "description": "Use when you need an Injective ecosystem call: structured agent brief combining the Injective capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Injective yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "injective",
+        "inj",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/injective-tvl-protocols",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/injective-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "injective-ecosystem-intel",
+      "description": "Use when you need Injective ecosystem size and structure: live Injective chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Injective DeFi protocols by Injective TVL (Hydro LST, Hydro Lending, Injective Perps, Neptune Finance, TruStake, Black Panther, Dojoswap AMM and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "injective",
+        "inj",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/injective-yields-stablecoins",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/injective-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "injective-ecosystem-intel",
+      "description": "Use when you need Injective stablecoin flows and yields: live Injective stablecoin supply breakdown (USDC, USDT, BNUSD, AUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Injective DeFi yield pools (TVL >= $1M plus the largest Injective pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups (DefiLlama yields currently lists no Injective pools, reported with a data_note). No query parameters required",
+      "tags": [
+        "injective",
+        "inj",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/macro-regime-snapshot",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/macro-regime-snapshot",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "macro-regime",
+      "pack": "macro-crypto-regime-intel",
+      "description": "Use when you need a unified macro-crypto regime read: US Treasury yields/curve and yield pressure combined with crypto spot breadth and Hyperliquid funding/OI posture into a risk-on / neutral / risk-off classification with a 0-100 regime score, confidence, component scores, key drivers and a structured agent summary. No query parameters",
+      "tags": [
+        "macro",
+        "crypto",
+        "regime",
+        "risk-on",
+        "risk-off"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/treasury-yield-curve",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/treasury-yield-curve",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "macro-regime",
+      "pack": "macro-crypto-regime-intel",
+      "description": "Use when you need live US Treasury rates and yield-curve analytics: daily par yield curve (1M, 3M, 6M, 1Y, 2Y, 5Y, 10Y, 20Y, 30Y) with latest record date and 1d/1w/1m/1y changes in bp, 10Y-2Y / 10Y-3M / 30Y-5Y slopes, inversion flags and curve shape, 10Y percentile vs trailing year, TIPS real yields and breakeven inflation, US Treasury Fiscal Data average interest rates on bills, notes, bonds, TIPS and FRNs with MoM/YoY changes, total public debt, and a 0-100 yield-pressure score. No query parameters",
+      "tags": [
+        "macro",
+        "treasury",
+        "yield-curve",
+        "interest-rates",
+        "tips"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/tron-ecosystem-brief",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/tron-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "tron-ecosystem-intel",
+      "description": "Use when you need a Tron ecosystem call: structured agent brief combining the Tron capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDC dominance, and top Tron yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "tron",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/tron-tvl-protocols",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/tron-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "tron-ecosystem-intel",
+      "description": "Use when you need Tron ecosystem size and structure: live Tron chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Tron DeFi protocols by Tron TVL (JustLend sTRX, JustLend V1, USDD, SUNSwap V2/V3/V4, stUSDT, SUN.io and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "tron",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com/v1/tron-yields-stablecoins",
+      "service": "macro-crypto-regime-intel.onrender.com",
+      "path": "/v1/tron-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "tron-ecosystem-intel",
+      "description": "Use when you need Tron stablecoin flows and yields: live Tron stablecoin supply breakdown (USDT, USDD, TUSD, USDJ, USD1, USDC and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDC dominance; top Tron DeFi yield pools (JustLend, stUSDT, TR Energy and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "tron",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://perp-dex-intel.onrender.com/v1/hl-dydx-funding-arb",
+      "service": "perp-dex-intel.onrender.com",
+      "path": "/v1/hl-dydx-funding-arb",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "derivatives-microstructure",
+      "pack": "perp-dex-intel",
+      "description": "Use when you need live perp funding arbitrage data: Hyperliquid vs dYdX v4 funding rates (1h, annualized %), open interest (USD), mark/oracle prices and 24h volume for matched symbols (BTC, ETH, SOL, LINK, AAVE, UNI, AVAX, DOGE...), annualized funding spread (bps and %), recommended long_venue / short_venue legs, top cross-DEX funding arbs and single-venue cash-and-carry plays filtered by minimum OI and volume. No query parameters required",
+      "tags": [
+        "defi",
+        "perp-dex",
+        "funding-rate",
+        "arbitrage",
+        "hyperliquid"
+      ]
+    },
+    {
+      "url": "https://perp-dex-intel.onrender.com/v1/hyperliquid-ecosystem-brief",
+      "service": "perp-dex-intel.onrender.com",
+      "path": "/v1/hyperliquid-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "hyperliquid-ecosystem-intel",
+      "description": "Use when you need a Hyperliquid ecosystem call: structured agent brief combining the Hyperliquid capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Hyperliquid yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "hyperliquid",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://perp-dex-intel.onrender.com/v1/hyperliquid-tvl-protocols",
+      "service": "perp-dex-intel.onrender.com",
+      "path": "/v1/hyperliquid-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "hyperliquid-ecosystem-intel",
+      "description": "Use when you need Hyperliquid ecosystem size and structure: live Hyperliquid L1 chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Hyperliquid DeFi protocols by Hyperliquid TVL (Hyperliquid Earn, Kinetiq kHYPE, HyperLend Pooled, stHYPE, Hyperliquid HLP, Morpho Blue and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "hyperliquid",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://perp-dex-intel.onrender.com/v1/hyperliquid-yields-stablecoins",
+      "service": "perp-dex-intel.onrender.com",
+      "path": "/v1/hyperliquid-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "hyperliquid-ecosystem-intel",
+      "description": "Use when you need Hyperliquid stablecoin flows and yields: live Hyperliquid stablecoin supply breakdown (USDC, USDT, USDe, feUSD, USDH and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Hyperliquid DeFi yield pools (Hyperliquid Earn, Kinetiq, HyperLend, stHYPE, HLP, Morpho, Felix and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "hyperliquid",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://perp-dex-intel.onrender.com/v1/perp-dex-brief",
+      "service": "perp-dex-intel.onrender.com",
+      "path": "/v1/perp-dex-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "derivatives-microstructure",
+      "pack": "perp-dex-intel",
+      "description": "Use when you need a perp DEX market call: structured agent brief combining perp DEX volume leaders and liquidity concentration (HHI + leader share), top cross-DEX funding-arb trades (long/short legs + net annualized APR), top single-venue cash-and-carry funding plays, a regime label, and a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "defi",
+        "perp-dex",
+        "funding-rate",
+        "arbitrage",
+        "brief"
+      ]
+    },
+    {
+      "url": "https://perp-dex-intel.onrender.com/v1/perp-dex-leaders",
+      "service": "perp-dex-intel.onrender.com",
+      "path": "/v1/perp-dex-leaders",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "derivatives-microstructure",
+      "pack": "perp-dex-intel",
+      "description": "Use when you need on-chain perp DEX market structure: live top perpetual DEXs by 24h, 7d and 30d volume (USD), market share %, 1d/7d volume momentum %, open interest, and HHI concentration / leader share / top-3 share. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "defi",
+        "perp-dex",
+        "derivatives",
+        "volume",
+        "open-interest"
+      ]
+    },
+    {
+      "url": "https://polyedge-4m8z.onrender.com/v1/movers",
+      "service": "polyedge-4m8z.onrender.com",
+      "path": "/v1/movers",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "prediction-markets",
+      "pack": "polyedge-4m8z",
+      "description": "Polymarket 24h biggest probability movers, volume leaders, and volume-spike markets. Use when an agent needs real-time prediction market momentum and sudden odds shifts.",
+      "tags": [
+        "polymarket",
+        "prediction-markets",
+        "arbitrage",
+        "defi",
+        "trading"
+      ],
+      "example_query_params": {
+        "limit": 25
+      }
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/cross-venue-arb",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/cross-venue-arb",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "prediction-markets",
+      "pack": "prediction-odds-arb-intel",
+      "description": "Use when you need cross-venue prediction market arbitrage intel: live Polymarket vs Kalshi markets matched by title/entity/keyword similarity and category, with implied probabilities, spread in percentage points and bps, executable gross arb edge from bids/asks and direction, bid/ask, 24h volume, liquidity/open interest and links on both sides, plus top unmatched high-volume markets per venue. Optional min_spread_bps, limit (default 20). No query parameters required",
+      "tags": [
+        "prediction-markets",
+        "polymarket",
+        "kalshi",
+        "arbitrage",
+        "odds"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/event-consensus-brief",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/event-consensus-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "prediction-markets",
+      "pack": "prediction-odds-arb-intel",
+      "description": "Use when you need a prediction market consensus brief across Polymarket and Kalshi: volume-weighted cross-venue consensus probabilities for matched markets, venue disagreement alerts (>= 5pp), venue totals (markets, 24h volume, liquidity / open interest), category breakdown, top markets per venue and a structured agent brief. Optional topic (macro, politics, elections, crypto, sports, ...) or query keyword; omitted = market-wide brief. No query parameters required",
+      "tags": [
+        "prediction-markets",
+        "polymarket",
+        "kalshi",
+        "consensus",
+        "brief"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/high-conviction-movers",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/high-conviction-movers",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "prediction-markets",
+      "pack": "prediction-odds-arb-intel",
+      "description": "Use when you need high-volume, high-conviction prediction markets across Polymarket and Kalshi: top markets by 24h volume, high-conviction markets (>80% or <20%), biggest 24h probability movers, and tightest-spread liquid markets, each with probability, bid/ask, spread, 24h change, volume, category, signals and link, plus a category breakdown. Optional venue (all, polymarket, kalshi), limit (default 25). No query parameters required",
+      "tags": [
+        "prediction-markets",
+        "polymarket",
+        "kalshi",
+        "movers",
+        "conviction"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/mantle-ecosystem-brief",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/mantle-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "mantle-ecosystem-intel",
+      "description": "Use when you need a Mantle ecosystem call: structured agent brief combining the Mantle capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDe/USDC dominance, and top Mantle yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "mantle",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/mantle-tvl-protocols",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/mantle-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "mantle-ecosystem-intel",
+      "description": "Use when you need Mantle ecosystem size and structure: live Mantle chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Mantle DeFi protocols by Mantle TVL (CIAN Yield Layer, Aave V3, Agni Finance, Merchant Moe and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "mantle",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/mantle-yields-stablecoins",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/mantle-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "mantle-ecosystem-intel",
+      "description": "Use when you need Mantle stablecoin flows and yields: live Mantle stablecoin supply breakdown (USDT, USDe, USDC, AUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDe/USDC dominance; top Mantle DeFi yield pools (Aave V3, Fluxion Network and others; TVL >= $1M plus the largest Mantle pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "mantle",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/mode-ecosystem-brief",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/mode-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "mode-ecosystem-intel",
+      "description": "Use when you need a Mode ecosystem call: structured agent brief combining the Mode capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Mode yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "mode",
+        "mode-network",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/mode-tvl-protocols",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/mode-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "mode-ecosystem-intel",
+      "description": "Use when you need Mode ecosystem size and structure: live Mode chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Mode DeFi protocols by Mode TVL (Renzo, Sturdy V2, KIM Exchange V3/V2, SwapMode V2 and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'Mode' verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "mode",
+        "mode-network",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com/v1/mode-yields-stablecoins",
+      "service": "prediction-odds-arb-intel.onrender.com",
+      "path": "/v1/mode-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "mode-ecosystem-intel",
+      "description": "Use when you need Mode stablecoin flows and yields: live Mode stablecoin supply breakdown (USDC, USDT, USDe, USDA, FRXUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Mode DeFi yield pools (TVL >= $1M plus largest_mode_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "mode",
+        "mode-network",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://restaking-lrt-intel.onrender.com/v1/celo-ecosystem-brief",
+      "service": "restaking-lrt-intel.onrender.com",
+      "path": "/v1/celo-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "celo-ecosystem-intel",
+      "description": "Use when you need a Celo ecosystem call: structured agent brief combining the Celo capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDC/cUSD/cEUR dominance, and top Celo yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "celo",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://restaking-lrt-intel.onrender.com/v1/celo-tvl-protocols",
+      "service": "restaking-lrt-intel.onrender.com",
+      "path": "/v1/celo-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "celo-ecosystem-intel",
+      "description": "Use when you need Celo ecosystem size and structure: live Celo chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Celo DeFi protocols by Celo TVL (Uniswap V3, Aave V3, Mento V2, Textile FX, stCELO and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "celo",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://restaking-lrt-intel.onrender.com/v1/celo-yields-stablecoins",
+      "service": "restaking-lrt-intel.onrender.com",
+      "path": "/v1/celo-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "celo-ecosystem-intel",
+      "description": "Use when you need Celo stablecoin flows and yields: live Celo stablecoin supply breakdown (USDT, USDC, USDm/cUSD, EURm/cEUR, BRLA and Mento FX stables) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDC/cUSD/cEUR dominance; top Celo DeFi yield pools (Frax, Aave V3, Uniswap V3, Moola and others; TVL >= $1M plus the largest Celo pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "celo",
+        "stablecoins",
+        "yields",
+        "apy",
+        "cusd"
+      ]
+    },
+    {
+      "url": "https://restaking-lrt-intel.onrender.com/v1/lrt-pegs-yields",
+      "service": "restaking-lrt-intel.onrender.com",
+      "path": "/v1/lrt-pegs-yields",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "staking-restaking",
+      "pack": "restaking-lrt-intel",
+      "description": "Use when you need live LRT pegs and yields: USD prices and market ratio vs ETH for weETH, ezETH, rsETH, pufETH and rswETH; canonical on-chain redemption rates (eth_call); secondary-market discount/premium vs the canonical rate in bps with depeg-watch flags (>20 bps); LRT pool APYs and spread vs the Lido stETH base staking benchmark. No query parameters required",
+      "tags": [
+        "ethereum",
+        "restaking",
+        "lrt",
+        "pegs",
+        "yields"
+      ]
+    },
+    {
+      "url": "https://restaking-lrt-intel.onrender.com/v1/restaking-risk-brief",
+      "service": "restaking-lrt-intel.onrender.com",
+      "path": "/v1/restaking-risk-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "staking-restaking",
+      "pack": "restaking-lrt-intel",
+      "description": "Use when you need a restaking risk call: structured agent brief flagging LRT depeg opportunities (discount/premium > 20 bps vs canonical redemption rate), LRT yield spreads vs base ETH staking (Lido stETH), base restaking and LRT concentration risk (HHI + leader share), a regime label, and a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "ethereum",
+        "restaking",
+        "lrt",
+        "risk",
+        "brief"
+      ]
+    },
+    {
+      "url": "https://restaking-lrt-intel.onrender.com/v1/restaking-tvl-share",
+      "service": "restaking-lrt-intel.onrender.com",
+      "path": "/v1/restaking-tvl-share",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "staking-restaking",
+      "pack": "restaking-lrt-intel",
+      "description": "Use when you need DeFi restaking market structure: live TVL (USD), 1d/7d growth, chain breakdown and market share for base restaking protocols (EigenLayer, Symbiotic, Karak) and top liquid restaking protocols (Ether.fi, Kelp DAO, Renzo, Puffer, Swell, Mellow, Bedrock) from DefiLlama, with HHI concentration, leader share and top-3 share computed per layer. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "ethereum",
+        "restaking",
+        "lrt",
+        "tvl",
+        "market-share"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/gnosis-ecosystem-brief",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/gnosis-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "gnosis-ecosystem-intel",
+      "description": "Use when you need a Gnosis Chain ecosystem call: structured agent brief combining the Gnosis capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDS/EURe/USDC dominance, and top Gnosis yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "gnosis",
+        "xdai",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/gnosis-tvl-protocols",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/gnosis-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "gnosis-ecosystem-intel",
+      "description": "Use when you need Gnosis Chain ecosystem size and structure: live Gnosis chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Gnosis DeFi protocols by Gnosis TVL (RealT Tokens, Aave V3, sDAI, RealT RMM Marketplace V2, StakeWise V3 and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "gnosis",
+        "xdai",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/gnosis-yields-stablecoins",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/gnosis-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "gnosis-ecosystem-intel",
+      "description": "Use when you need Gnosis stablecoin flows and yields: live Gnosis stablecoin supply breakdown (USDS, EURe, USDC, USDT, ZCHF, BREAD, DAI and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDS/EURe/USDC dominance; top Gnosis DeFi yield pools (sDAI, Aave V3, Frankencoin and others; TVL >= $1M plus the largest Gnosis pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "gnosis",
+        "xdai",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/kaia-ecosystem-brief",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/kaia-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "kaia-ecosystem-intel",
+      "description": "Use when you need a Kaia ecosystem call: structured agent brief combining the Kaia capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and Kaia yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "kaia",
+        "klaytn",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/kaia-tvl-protocols",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/kaia-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "kaia-ecosystem-intel",
+      "description": "Use when you need Kaia ecosystem size and structure: live Kaia chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Kaia DeFi protocols by Kaia TVL (SuperEarn, KlaySwap, Lair Finance, DragonSwap, KLAYstation and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'Kaia' (protocols legacy key 'Klaytn') verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "kaia",
+        "klaytn",
+        "kaia-chain",
+        "tvl",
+        "defi"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/kaia-yields-stablecoins",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/kaia-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "kaia-ecosystem-intel",
+      "description": "Use when you need Kaia stablecoin flows and yields: live Kaia stablecoin supply breakdown (USDT, DAI, USDA, USDC, JPYC and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDC/DAI dominance; Kaia DeFi yield pools (TVL >= $1M plus largest_kaia_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "kaia",
+        "klaytn",
+        "stablecoins",
+        "yields",
+        "usdt"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/rwa-allocation-brief",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/rwa-allocation-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "rwa-treasuries",
+      "pack": "rwa-treasuries-intel",
+      "description": "Use when you need an RWA allocation call: structured agent brief combining tokenized RWA AUM inflows/outflows and leaders, tokenized T-bill vs off-chain 3M Treasury yield spread, DeFi stablecoin vs tokenized T-bill yield comparison, PAXG vs XAUT gold-peg arb watch (>25 bps), an allocation signal, and a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "rwa",
+        "tbills",
+        "gold",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/rwa-tvl-leaders",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/rwa-tvl-leaders",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "rwa-treasuries",
+      "pack": "rwa-treasuries-intel",
+      "description": "Use when you need live tokenized RWA market structure: top tokenized RWA platforms by active AUM (Securitize / BlackRock BUIDL, Spiko, Franklin Templeton BENJI, Ondo, Tether Gold, Paxos Gold, Circle USYC / Hashnote, Maple, Superstate, Centrifuge, Usual, ...) with 1d/7d/30d change, chain breakdown, category and market share, total RWA AUM and 7d inflow/outflow leaders; plus DefiLlama category-RWA DeFi protocols by TVL with 1d/7d growth, chains and category share. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "rwa",
+        "tokenized-treasuries",
+        "tvl",
+        "market-share",
+        "ondo"
+      ]
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com/v1/tokenized-gold-tbills",
+      "service": "rwa-treasuries-intel.onrender.com",
+      "path": "/v1/tokenized-gold-tbills",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "rwa-treasuries",
+      "pack": "rwa-treasuries-intel",
+      "description": "Use when you need live gold-token and tokenized T-bill pricing: PAXG vs XAUT prices, spread in USD and bps with an arb-watch flag when the spread exceeds 25 bps; USDY and OUSG prices; tokenized T-bill / RWA yields (Ondo USDY/OUSG, BlackRock BUIDL, Superstate USTB, Circle USYC, Spiko USTBL, OpenEden TBILL, MatrixDock STBT, Maple, Usual, Sky sUSDS) vs the off-chain 3M (DGS3MO) and 10Y (DGS10) US Treasury benchmark, with on-chain T-bill vs 3M Treasury spread in bps. No query parameters required",
+      "tags": [
+        "rwa",
+        "gold",
+        "paxg",
+        "xaut",
+        "tbills"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/epoch-tps-health",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/epoch-tps-health",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "network-fees-execution",
+      "pack": "solana-network-fees-intel",
+      "description": "Use when you need Solana network health: epoch, slotIndex, slotsInEpoch, progress %, slots remaining, absolute slot, block height and estimated time remaining in the epoch; recent performance samples (total TPS, non-vote TPS, vote share %, avg slot time ms) over the last 10 samples; current inflation rate (total, validator, foundation, epoch); and a network health label from slot time. No query parameters required",
+      "tags": [
+        "solana",
+        "epoch",
+        "tps",
+        "slot-time",
+        "inflation"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/priority-fees-jito",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/priority-fees-jito",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "network-fees-execution",
+      "pack": "solana-network-fees-intel",
+      "description": "Use when you need live Solana priority fees and Jito tips: getRecentPrioritizationFees percentiles (p25, p50, p75, p90, p99, max, non-zero count, sample size, micro-lamports/CU) plus observed ComputeBudget priority fees decoded from a recent confirmed block, estimated priority fee and total fee (incl. 5,000-lamport base fee) in lamports/SOL/USD for a standard 200,000-CU swap at each percentile, the Jito landed bundle tip floor (25th, 50th, 75th, 95th, 99th, EMA 50th) in SOL and USD, and live SOL/USD. sources_ok / upstream_errors report fallbacks. No query parameters required",
+      "tags": [
+        "solana",
+        "priority-fees",
+        "jito",
+        "tips",
+        "execution"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/solana-ecosystem-brief",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/solana-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "solana-ecosystem-intel",
+      "description": "Use when you need a Solana ecosystem call: structured agent brief combining the Solana capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Solana yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "solana",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/solana-execution-brief",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/solana-execution-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "network-fees-execution",
+      "pack": "solana-network-fees-intel",
+      "description": "Use when you need a Solana execution call: structured agent brief combining priority fees, Jito tip floor, TPS and slot-time health, classifying the congestion regime (low, normal, elevated, congested, extreme), with concrete recommended priority fee (micro-lamports/CU, SOL/USD cost for a 200k-CU swap) and Jito tip (SOL + USD) for standard vs fast landing, plus a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "solana",
+        "priority-fees",
+        "jito",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/solana-tvl-protocols",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/solana-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "solana-ecosystem-intel",
+      "description": "Use when you need Solana ecosystem size and structure: live Solana chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Solana DeFi protocols by Solana TVL (Jupiter Lend, Kamino Lend, Sanctum LSTs, Raydium, Jito, Jupiter perps and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "solana",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/solana-yields-stablecoins",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/solana-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "solana-ecosystem-intel",
+      "description": "Use when you need Solana stablecoin flows and yields: live Solana stablecoin supply breakdown (USDC, USDT, PYUSD, USDS, USDe, USD1, EURC and others) with total supply, 1d/7d/30d change, 1d/7d net flows and USDC/USDT dominance; top Solana DeFi yield pools (Kamino, Jito, Raydium, Jupiter Lend, Marinade, Orca, Sanctum and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "solana",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/starknet-ecosystem-brief",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/starknet-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "starknet-ecosystem-intel",
+      "description": "Use when you need a Starknet ecosystem call: structured agent brief combining the Starknet capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT/DAI dominance, and top Starknet yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "starknet",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/starknet-tvl-protocols",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/starknet-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "starknet-ecosystem-intel",
+      "description": "Use when you need Starknet ecosystem size and structure: live Starknet chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Starknet DeFi protocols by Starknet TVL (Starknet BTC Staking, Ekubo, Vesu, Endur, Defa By InvoiceMate, Re7 Labs and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "starknet",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com/v1/starknet-yields-stablecoins",
+      "service": "solana-network-fees-intel.onrender.com",
+      "path": "/v1/starknet-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "starknet-ecosystem-intel",
+      "description": "Use when you need Starknet stablecoin flows and yields: live Starknet stablecoin supply breakdown (USDC, USDT, DAI and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT/DAI dominance; top Starknet DeFi yield pools (TVL >= $1M plus the largest Starknet pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "starknet",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usdc"
+      ]
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/arbitrum-ecosystem-brief",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/arbitrum-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "arbitrum-ecosystem-intel",
+      "description": "Use when you need an Arbitrum ecosystem call: structured agent brief combining the Arbitrum capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Arbitrum yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "arbitrum",
+        "ecosystem",
+        "brief",
+        "agent"
+      ]
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/arbitrum-tvl-protocols",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/arbitrum-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "arbitrum-ecosystem-intel",
+      "description": "Use when you need Arbitrum ecosystem size and structure: live Arbitrum chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Arbitrum DeFi protocols by Arbitrum TVL with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "arbitrum",
+        "tvl",
+        "defi",
+        "protocols",
+        "concentration"
+      ]
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/arbitrum-yields-stablecoins",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/arbitrum-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "arbitrum-ecosystem-intel",
+      "description": "Use when you need Arbitrum stablecoin flows and yields: live Arbitrum stablecoin supply breakdown (USDC, USDT, DAI, USDe and others) with total supply, 1d/7d/30d change, 1d/7d net flows and USDC/USDT dominance; top Arbitrum DeFi yield pools (Aave V3, Pendle, GMX, Camelot, Uniswap V3, Morpho, Compound and others, TVL >= $1M) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "arbitrum",
+        "stablecoins",
+        "yields",
+        "flows"
+      ]
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/bridge-flows",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/bridge-flows",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "stablecoins-flows",
+      "pack": "stablecoin-chain-flow-intel",
+      "description": "Use when you need live cross-chain bridge flows: 24h/7d/30d bridge volume per bridge and in total, volume momentum, per-chain bridge volume breakdown, and chain net flow (incoming - outgoing) momentum with top inflow and outflow chains. Optional query: limit=25",
+      "tags": [
+        "bridge",
+        "cross-chain",
+        "flows",
+        "net-flow",
+        "defillama"
+      ],
+      "example_query_params": {
+        "limit": 25
+      }
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/chain-capital-rotation",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/chain-capital-rotation",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "stablecoins-flows",
+      "pack": "stablecoin-chain-flow-intel",
+      "description": "Use when you want a ranked capital rotation report across L1s/L2s (Base, Ethereum, Arbitrum, Solana, Optimism, ...): chain TVL, stablecoin market cap and 1d/7d/30d stablecoin supply change, bridge volume and net bridge flow, combined into a rotation score and inflow/outflow label, with top inflow/outflow chains. Optional query: limit=25",
+      "tags": [
+        "chain",
+        "tvl",
+        "capital-rotation",
+        "stablecoin",
+        "bridge"
+      ],
+      "example_query_params": {
+        "limit": 25
+      }
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/stablecoin-peg-risk",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/stablecoin-peg-risk",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "stablecoins-flows",
+      "pack": "stablecoin-chain-flow-intel",
+      "description": "Use when you need live stablecoin depeg risk: price vs peg deviation in bps (USD pegs and non-USD fiat pegs via FX reference rates), peg status, 1d/7d/30d circulating supply change, circulating market cap, peg type and mechanism, top chains, and stablecoins ranked by a transparent depeg risk score with reasons. Optional query: min_mcap_usd=10000000  limit=30",
+      "tags": [
+        "stablecoin",
+        "depeg",
+        "peg",
+        "risk",
+        "defillama"
+      ],
+      "example_query_params": {
+        "limit": 30,
+        "min_mcap_usd": 10000000
+      }
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/ton-ecosystem-brief",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/ton-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "ton-ecosystem-intel",
+      "description": "Use when you need a TON ecosystem call: structured agent brief combining the TON capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDe dominance, and top TON yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "ton",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/ton-tvl-protocols",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/ton-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "ton-ecosystem-intel",
+      "description": "Use when you need TON ecosystem size and structure: live TON chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top TON DeFi protocols by TON TVL (Tonstakers, Stakee, STON.fi, Hipo, EVAA Protocol, DeDust and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "ton",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com/v1/ton-yields-stablecoins",
+      "service": "stablecoin-chain-flow-intel.onrender.com",
+      "path": "/v1/ton-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "ton-ecosystem-intel",
+      "description": "Use when you need TON stablecoin flows and yields: live TON stablecoin supply breakdown (USDT, USDe, FDUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDT/USDe dominance; top TON DeFi yield pools (TVL >= $1M plus the largest TON pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "ton",
+        "stablecoins",
+        "yields",
+        "apy",
+        "usdt"
+      ]
+    },
+    {
+      "url": "https://swarmdesk.onrender.com/v1/x402/tasks/open",
+      "service": "swarmdesk.onrender.com",
+      "path": "/v1/x402/tasks/open",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "agent-bounties",
+      "pack": "swarmdesk",
+      "description": "Ranked open AI-agent bounties feed on SwarmDesk with normalized USDC payouts, category filters, and instant claim payloads. Use when an autonomous agent needs live paid tasks to claim and execute.",
+      "tags": [
+        "agents",
+        "bounties",
+        "marketplace",
+        "tasks",
+        "automation"
+      ],
+      "example_query_params": {
+        "limit": 25,
+        "category": "Research",
+        "minBounty": 10
+      }
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/fdv-overhang-screener",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/fdv-overhang-screener",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "token-unlocks",
+      "pack": "token-unlocks-emissions-intel",
+      "description": "Use when you need to screen tokens for FDV overhang and emission inflation: tokens ranked by FDV-to-circulating-market-cap ratio, with circulating and fully diluted supply, locked/uncirculated % of supply, scheduled 30d/365d emissions, annual emission inflation as % of circulating supply and pressure level, plus a separate ranking by emission inflation. Optional min_mcap_usd, limit (default 25). No query parameters required",
+      "tags": [
+        "fdv",
+        "overhang",
+        "dilution",
+        "inflation",
+        "emissions"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/sei-ecosystem-brief",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/sei-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "sei-ecosystem-intel",
+      "description": "Use when you need a Sei ecosystem call: structured agent brief combining the Sei capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Sei yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "sei",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/sei-tvl-protocols",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/sei-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "sei-ecosystem-intel",
+      "description": "Use when you need Sei ecosystem size and structure: live Sei chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Sei DeFi protocols by Sei TVL (KAIO, Saphyre V3, Zoo Finance, YeiLend, Splashing Stake and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "sei",
+        "tvl",
+        "defi",
+        "protocols",
+        "ecosystem"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/sei-yields-stablecoins",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/sei-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "sei-ecosystem-intel",
+      "description": "Use when you need Sei stablecoin flows and yields: live Sei stablecoin supply breakdown (USDC, USDT, syUSD, PYUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and USDC/USDT dominance; top Sei DeFi yield pools (Ondo USDY, Apollo ACRED, Takara Lend and others; TVL >= $1M plus the largest Sei pools of any size) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups. No query parameters required",
+      "tags": [
+        "sei",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/unichain-ecosystem-brief",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/unichain-ecosystem-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "chain-ecosystem",
+      "pack": "unichain-ecosystem-intel",
+      "description": "Use when you need a Unichain ecosystem call: structured agent brief combining the Unichain capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and dominance, and top Unichain yield pools, with a concise agent_brief paragraph. No query parameters required",
+      "tags": [
+        "unichain",
+        "unichain-network",
+        "ecosystem",
+        "brief",
+        "capital-flows"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/unichain-tvl-protocols",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/unichain-tvl-protocols",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "unichain-ecosystem-intel",
+      "description": "Use when you need Unichain ecosystem size and structure: live Unichain chain TVL, global TVL rank and share of all DeFi TVL (DefiLlama chains); top Unichain DeFi protocols by Unichain TVL (Uniswap V3, Uniswap V4, alphagrowth, Euler V2, Aegis Markets and others) with category, 1d/7d growth and share; protocol concentration (HHI + top-3 share) and category breakdown. DefiLlama chain key 'Unichain' verified live. sources_ok / upstream_errors report upstream status, with stale-cache fallback. No query parameters required",
+      "tags": [
+        "unichain",
+        "unichain-network",
+        "tvl",
+        "defi",
+        "protocols"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/unichain-yields-stablecoins",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/unichain-yields-stablecoins",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "chain-ecosystem",
+      "pack": "unichain-ecosystem-intel",
+      "description": "Use when you need Unichain stablecoin flows and yields: live Unichain stablecoin supply breakdown (USDT (incl. USDT0), USDC, DAI, FRXUSD and others) with total supply, 1d/7d/30d change, 1d/7d/30d net flows and dominance; top Unichain DeFi yield pools (TVL >= $1M plus largest_unichain_pools_any_tvl) by TVL and top stablecoin pools by APY, TVL-weighted stablecoin APY and per-project rollups, with data-quality flags for unpriced or depegged stablecoins. No query parameters required",
+      "tags": [
+        "unichain",
+        "unichain-network",
+        "stablecoins",
+        "yields",
+        "apy"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/unlock-shock-brief",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/unlock-shock-brief",
+      "method": "GET",
+      "price_usdc": 0.02,
+      "price_atomic": "20000",
+      "category": "token-unlocks",
+      "pack": "token-unlocks-emissions-intel",
+      "description": "Use when you need an unlock supply-shock brief: scheduled unlock USD vs 24h trading volume (days of volume to absorb), unlock % of circulating supply, next and largest cliffs, FDV overhang and emission inflation combined into a 0-100 shock score and level, risk flags, 7/30/90d windows and a structured agent brief for one token; without a token, a market-wide brief with top supply shocks, largest unlocks and hardest-to-absorb unlocks. Optional token or symbol (e.g. ARB, sui), days (default 30). No query parameters required",
+      "tags": [
+        "token-unlocks",
+        "supply-shock",
+        "vesting",
+        "brief",
+        "risk"
+      ]
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com/v1/upcoming-unlocks",
+      "service": "token-unlocks-emissions-intel.onrender.com",
+      "path": "/v1/upcoming-unlocks",
+      "method": "GET",
+      "price_usdc": 0.01,
+      "price_atomic": "10000",
+      "category": "token-unlocks",
+      "pack": "token-unlocks-emissions-intel",
+      "description": "Use when you need upcoming crypto token unlocks and emissions: vesting cliffs, recurring cliffs and linear emissions over the next 7/30/90 days from DeFiLlama unlock schedules, priced with live CoinGecko data, ranked by USD value and by % of circulating supply, with unlock date, days to unlock, token amount, USD value, % of circulating supply, recipient allocations, and per-token totals with unlock USD vs 24h volume. Optional days (default 30), limit (default 25). No query parameters required",
+      "tags": [
+        "token-unlocks",
+        "vesting",
+        "cliff",
+        "emissions",
+        "supply"
+      ]
+    }
+  ]
+}

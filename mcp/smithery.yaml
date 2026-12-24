@@ -1,0 +1,10 @@
+# Smithery configuration for public-data-desk-x402-mcp (stdio)
+runtime: typescript
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |-
+    (config) => ({ command: 'node', args: ['dist/src/index.js'] })
+  exampleConfig: {}

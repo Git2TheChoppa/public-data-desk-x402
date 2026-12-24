@@ -1,0 +1,51 @@
+{
+  "name": "public-data-desk-x402-mcp",
+  "version": "1.0.0",
+  "description": "MCP server to discover and call Public Data Desk pay-per-call x402 APIs (Base mainnet USDC). Bundles the live endpoint catalog.",
+  "license": "MIT",
+  "author": "Public Data Desk",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "public-data-desk-x402-mcp": "dist/src/index.js"
+  },
+  "files": [
+    "dist",
+    "catalog.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/src/index.js',0o755)\"",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "start": "node dist/src/index.js",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "x402",
+    "model-context-protocol",
+    "base",
+    "usdc",
+    "crypto-api",
+    "defi",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Git2TheChoppa/public-data-desk-x402.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://github.com/Git2TheChoppa/public-data-desk-x402#mcp-server",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
