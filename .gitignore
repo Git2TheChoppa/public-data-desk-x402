@@ -3,3 +3,10 @@ mcp/dist/
 *.log
 .DS_Store
 .env
+
+python/build/
+python/dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.venv/

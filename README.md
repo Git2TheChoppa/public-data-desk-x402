@@ -79,6 +79,60 @@ r = session.get("https://btc-mempool-network-intel.onrender.com/v1/mempool-fees"
 print(r.status_code, r.json())
 ```
 
+## Python SDK & agent framework adapters
+
+[`python/`](python/) contains `public-data-desk-x402`, a small Python client with the full `catalog.json` bundled, plus drop-in tools for LangChain / LangGraph, CrewAI and the OpenAI Agents SDK.
+
+```bash
+pip install "./python[x402]"   # extras: [x402], [langchain], [crewai], [openai], [dev]
+```
+
+```python
+import asyncio
+from public_data_desk_x402 import PublicDataDeskClient
+
+async def main():
+    client = PublicDataDeskClient()
+    hits = client.search_endpoints("bitcoin mempool fees", max_price_usdc=0.02, limit=5)
+    print(await client.inspect_402(hits[0]["url"]))   # free: decoded 402 payment requirements
+    print(await client.call(hits[0]["url"]))          # 402 requirements unless a wallet/signature is configured
+
+asyncio.run(main())
+```
+
+Automatic USDC payment with the `x402` package:
+
+```python
+import os
+from eth_account import Account
+from x402 import x402Client
+from x402.mechanisms.evm import EthAccountSigner
+from x402.mechanisms.evm.exact.register import register_exact_evm_client
+from public_data_desk_x402 import PublicDataDeskClient
+
+x402c = x402Client()
+register_exact_evm_client(x402c, EthAccountSigner(Account.from_key(os.environ["EVM_PRIVATE_KEY"])))  # your own wallet
+client = PublicDataDeskClient(x402_client=x402c)
+```
+
+Framework adapters (each exposes `search_public_data_desk` and `call_public_data_desk`):
+
+```python
+# LangChain / LangGraph
+from public_data_desk_x402.adapters.langchain import get_langchain_tools
+tools = get_langchain_tools(client)
+
+# CrewAI
+from public_data_desk_x402.adapters.crewai import get_crewai_tools
+tools = get_crewai_tools(client)
+
+# OpenAI Agents SDK
+from public_data_desk_x402.adapters.openai_agents import get_openai_agent_tools
+tools = get_openai_agent_tools(client)
+```
+
+Only catalogued `https://*.onrender.com` endpoints can be called; other URLs are rejected before any request is sent.
+
 ## MCP server
 
 [`mcp/`](mcp/) contains `public-data-desk-x402-mcp`, a lightweight stdio MCP server that bundles `catalog.json`, so discovery needs no network calls. It exposes two tools:
