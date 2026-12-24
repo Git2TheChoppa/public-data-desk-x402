@@ -4,4 +4,6 @@
   <url><loc>https://git2thechoppa.github.io/public-data-desk-x402/catalog.json</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://git2thechoppa.github.io/public-data-desk-x402/llms.txt</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://git2thechoppa.github.io/public-data-desk-x402/openapi.json</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://git2thechoppa.github.io/public-data-desk-x402/gpt-actions-openapi.json</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://git2thechoppa.github.io/public-data-desk-x402/postman-collection.json</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

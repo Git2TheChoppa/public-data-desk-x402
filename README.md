@@ -10,6 +10,8 @@
 - **MCP server** included ([`mcp/`](mcp/)) so any MCP client can search and call every endpoint.
 - **OpenAPI 3.1 spec:** [`openapi.json`](https://git2thechoppa.github.io/public-data-desk-x402/openapi.json) covering all 186 endpoints (402 responses, `PAYMENT-SIGNATURE`, Base USDC pricing).
 - **n8n workflows:** ready-to-import templates in [`workflows/n8n/`](workflows/n8n/).
+- **ChatGPT Custom GPT Actions:** 30-operation OpenAPI subset [`gpt-actions-openapi.json`](https://git2thechoppa.github.io/public-data-desk-x402/gpt-actions-openapi.json).
+- **Postman collection:** all 186 endpoints grouped by category in [`postman-collection.json`](https://git2thechoppa.github.io/public-data-desk-x402/postman-collection.json) (v2.1).
 - **Interactive directory:** browse, search and filter all 186 endpoints at **https://git2thechoppa.github.io/public-data-desk-x402/** (with copy-paste curl, TypeScript, Python and MCP snippets for every endpoint).
 
 | | |
@@ -521,6 +523,8 @@ All endpoints are `GET` and return JSON. Prices are per call in USDC on Base. Fu
 - [`catalog.json`](catalog.json) — every live endpoint with URL, service, path, method, price (USDC and atomic units), category, pack, description, tags, and example query params.
 - [`llms.txt`](llms.txt) — [llmstxt.org](https://llmstxt.org/)-style index for AI agents and crawlers.
 - [OpenAPI 3.1 spec](https://git2thechoppa.github.io/public-data-desk-x402/openapi.json) ([`docs/openapi.json`](docs/openapi.json)) — all 186 endpoints with `402 Payment Required` responses, the `PAYMENT-SIGNATURE` header and `x-x402` pricing metadata. Generate: `python3 scripts/build_openapi.py`; validate: `python3 scripts/validate_openapi.py`.
+- [ChatGPT Custom GPT Actions schema](https://git2thechoppa.github.io/public-data-desk-x402/gpt-actions-openapi.json) ([`docs/gpt-actions-openapi.json`](docs/gpt-actions-openapi.json)) — 30-operation OpenAPI 3.1 subset of the highest-demand DeFi, crypto, macro and chain endpoints, within the Custom GPT limit of 30 actions. Generate: `python3 scripts/build_gpt_actions.py`; validate: `python3 scripts/validate_gpt_actions.py`.
+- [Postman collection v2.1](https://git2thechoppa.github.io/public-data-desk-x402/postman-collection.json) ([`docs/postman-collection.json`](docs/postman-collection.json)) — all 186 endpoints in folders by category, with a `PAYMENT_SIGNATURE` collection variable (empty for 402 inspection). Generate: `python3 scripts/build_postman.py`; validate: `python3 scripts/validate_postman.py`.
 - [n8n workflow templates](workflows/n8n/) — Daily DeFi Risk & Yield Briefing, Stablecoin & L2 TVL Monitor, Crypto Funding & Open Interest Alert.
 - Regenerate: `python3 scripts/build_catalog.py && python3 scripts/build_docs.py`.
 

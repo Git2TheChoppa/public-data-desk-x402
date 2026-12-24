@@ -1,0 +1,2680 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Public Data Desk x402 API (GPT Actions)",
+    "version": "1.0.0",
+    "summary": "30 top pay-per-call crypto, DeFi and macro endpoints paid in USDC on Base mainnet via x402.",
+    "description": "Curated 30-operation subset of the Public Data Desk x402 API for ChatGPT Custom GPT Actions (Custom GPTs allow at most 30 operations per schema).\n\nEach endpoint is pay-per-call over x402 v2: a request without payment gets HTTP 402 Payment Required with the payment requirements in the PAYMENT-REQUIRED header; retrying with a signed base64 PAYMENT-SIGNATURE header returns HTTP 200 JSON.\n\nFull 186-endpoint spec: https://git2thechoppa.github.io/public-data-desk-x402/openapi.json\nCatalog: https://git2thechoppa.github.io/public-data-desk-x402/catalog.json · Directory: https://git2thechoppa.github.io/public-data-desk-x402/\n\nData is informational only and is not financial, investment, or legal advice.",
+    "termsOfService": "https://github.com/Git2TheChoppa/public-data-desk-x402/blob/main/LICENSE",
+    "contact": {
+      "name": "Public Data Desk",
+      "url": "https://github.com/Git2TheChoppa/public-data-desk-x402"
+    },
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://btc-mempool-network-intel.onrender.com",
+      "description": "btc-mempool-network-intel"
+    },
+    {
+      "url": "https://evm-gas-blob-intel.onrender.com",
+      "description": "evm-gas-blob-intel"
+    },
+    {
+      "url": "https://solana-network-fees-intel.onrender.com",
+      "description": "solana-network-fees-intel"
+    },
+    {
+      "url": "https://eth-staking-lst-intel.onrender.com",
+      "description": "eth-staking-lst-intel"
+    },
+    {
+      "url": "https://restaking-lrt-intel.onrender.com",
+      "description": "restaking-lrt-intel"
+    },
+    {
+      "url": "https://defi-funding-yield-intel.onrender.com",
+      "description": "defi-funding-yield-intel"
+    },
+    {
+      "url": "https://defi-lending-liq-intel.onrender.com",
+      "description": "defi-lending-liq-intel"
+    },
+    {
+      "url": "https://defi-fees-dex-intel.onrender.com",
+      "description": "defi-fees-dex-intel"
+    },
+    {
+      "url": "https://defi-security-gov-intel.onrender.com",
+      "description": "defi-security-gov-intel"
+    },
+    {
+      "url": "https://dex-token-risk-intel.onrender.com",
+      "description": "dex-token-risk-intel"
+    },
+    {
+      "url": "https://rwa-treasuries-intel.onrender.com",
+      "description": "rwa-treasuries-intel"
+    },
+    {
+      "url": "https://stablecoin-chain-flow-intel.onrender.com",
+      "description": "stablecoin-chain-flow-intel"
+    },
+    {
+      "url": "https://perp-dex-intel.onrender.com",
+      "description": "perp-dex-intel"
+    },
+    {
+      "url": "https://crypto-oi-orderbook-intel.onrender.com",
+      "description": "crypto-oi-orderbook-intel"
+    },
+    {
+      "url": "https://macro-crypto-regime-intel.onrender.com",
+      "description": "macro-crypto-regime-intel"
+    },
+    {
+      "url": "https://crypto-sentiment-regime-intel.onrender.com",
+      "description": "crypto-sentiment-regime-intel"
+    },
+    {
+      "url": "https://prediction-odds-arb-intel.onrender.com",
+      "description": "prediction-odds-arb-intel"
+    },
+    {
+      "url": "https://token-unlocks-emissions-intel.onrender.com",
+      "description": "token-unlocks-emissions-intel"
+    },
+    {
+      "url": "https://clearca-base-intel.onrender.com",
+      "description": "clearca-base-intel"
+    }
+  ],
+  "tags": [
+    {
+      "name": "bitcoin-network",
+      "description": "Bitcoin network (mempool, fees, hashrate) (3 endpoints)"
+    },
+    {
+      "name": "chain-ecosystem",
+      "description": "Chain ecosystems (TVL, protocols, yields, stablecoins, briefs) (120 endpoints)"
+    },
+    {
+      "name": "defi-fundamentals",
+      "description": "DeFi fundamentals (fees, revenue, DEX volume) (3 endpoints)"
+    },
+    {
+      "name": "defi-lending",
+      "description": "DeFi lending & liquidity stress (3 endpoints)"
+    },
+    {
+      "name": "defi-yields-funding",
+      "description": "DeFi yields & funding arbitrage (3 endpoints)"
+    },
+    {
+      "name": "derivatives-microstructure",
+      "description": "Derivatives: open interest, order books, perp DEXs (6 endpoints)"
+    },
+    {
+      "name": "dex-token-risk",
+      "description": "DEX token risk & trending (3 endpoints)"
+    },
+    {
+      "name": "macro-regime",
+      "description": "Macro & crypto regime (3 endpoints)"
+    },
+    {
+      "name": "market-regime-sentiment",
+      "description": "Market sentiment & sector rotation (3 endpoints)"
+    },
+    {
+      "name": "network-fees-execution",
+      "description": "Network fees & execution costs (EVM, L2, Solana) (6 endpoints)"
+    },
+    {
+      "name": "prediction-markets",
+      "description": "Prediction markets (4 endpoints)"
+    },
+    {
+      "name": "rwa-treasuries",
+      "description": "RWA & tokenized treasuries (3 endpoints)"
+    },
+    {
+      "name": "security-governance",
+      "description": "DeFi security & DAO governance (3 endpoints)"
+    },
+    {
+      "name": "stablecoins-flows",
+      "description": "Stablecoins, bridges & chain flows (3 endpoints)"
+    },
+    {
+      "name": "staking-restaking",
+      "description": "ETH staking, LSTs & restaking (6 endpoints)"
+    },
+    {
+      "name": "token-unlocks",
+      "description": "Token unlocks & emissions (3 endpoints)"
+    }
+  ],
+  "externalDocs": {
+    "description": "Public Data Desk x402 directory",
+    "url": "https://git2thechoppa.github.io/public-data-desk-x402/"
+  },
+  "paths": {
+    "/v1/btc-network-brief": {
+      "servers": [
+        {
+          "url": "https://btc-mempool-network-intel.onrender.com",
+          "description": "btc-mempool-network-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_btc_network_brief",
+        "tags": [
+          "bitcoin-network"
+        ],
+        "summary": "Use when you need a Bitcoin network call: structured agent brief combining mempool congestion and fees with difficulty…",
+        "description": "Use when you need a Bitcoin network call: structured agent brief combining mempool congestion and fees with difficulty retarget and hashrate trend, classifying the fee regime (low, normal, elevated, congested, extreme) and miner pressure outlook (easing, neutral, tightening), with a recommended…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://btc-mempool-network-intel.onrender.com/v1/btc-network-brief"
+        },
+        "x-pack": "btc-mempool-network-intel",
+        "x-service": "btc-mempool-network-intel.onrender.com",
+        "x-tags": [
+          "bitcoin",
+          "mempool",
+          "fees",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/mempool-fees": {
+      "servers": [
+        {
+          "url": "https://btc-mempool-network-intel.onrender.com",
+          "description": "btc-mempool-network-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_mempool_fees",
+        "tags": [
+          "bitcoin-network"
+        ],
+        "summary": "Use when you need live Bitcoin fees and mempool state: fastest, half-hour, hour, economy and minimum sat/vB fee rates…",
+        "description": "Use when you need live Bitcoin fees and mempool state: fastest, half-hour, hour, economy and minimum sat/vB fee rates, estimated sats/BTC/USD cost of a standard 140-vB native SegWit transaction at each tier (live BTC/USD), mempool tx count, total vSize (vB and vMB), total fees (BTC and USD), fee…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://btc-mempool-network-intel.onrender.com/v1/mempool-fees"
+        },
+        "x-pack": "btc-mempool-network-intel",
+        "x-service": "btc-mempool-network-intel.onrender.com",
+        "x-tags": [
+          "bitcoin",
+          "mempool",
+          "fees",
+          "sat-vb",
+          "onchain"
+        ]
+      }
+    },
+    "/v1/l1-gas-blobs": {
+      "servers": [
+        {
+          "url": "https://evm-gas-blob-intel.onrender.com",
+          "description": "evm-gas-blob-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_l1_gas_blobs",
+        "tags": [
+          "network-fees-execution"
+        ],
+        "summary": "Use when you need live Ethereum L1 gas and blob fees: next-block base fee (gwei), priority fee percentiles…",
+        "description": "Use when you need live Ethereum L1 gas and blob fees: next-block base fee (gwei), priority fee percentiles p10/p25/p50/p75/p90 over the last 10 blocks, eth_gasPrice, EIP-4844 blob base fee (gwei and wei), blob gas utilization and trend, base fee stats vs the last ~120 blocks, execution-timing…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://evm-gas-blob-intel.onrender.com/v1/l1-gas-blobs"
+        },
+        "x-pack": "evm-gas-blob-intel",
+        "x-service": "evm-gas-blob-intel.onrender.com",
+        "x-tags": [
+          "ethereum",
+          "gas",
+          "gas-price",
+          "blob-fee",
+          "eip-4844"
+        ]
+      }
+    },
+    "/v1/l2-fee-comparison": {
+      "servers": [
+        {
+          "url": "https://evm-gas-blob-intel.onrender.com",
+          "description": "evm-gas-blob-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_l2_fee_comparison",
+        "tags": [
+          "network-fees-execution"
+        ],
+        "summary": "Use when you need to compare L2 transaction costs: live gas price, base fee and priority fee on Base, Arbitrum…",
+        "description": "Use when you need to compare L2 transaction costs: live gas price, base fee and priority fee on Base, Arbitrum, Optimism and Polygon, plus estimated USD cost of an ETH transfer, ERC-20 transfer and DEX swap (including L1 data fees on OP Stack chains and Arbitrum), ranked cheapest to most…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://evm-gas-blob-intel.onrender.com/v1/l2-fee-comparison"
+        },
+        "x-pack": "evm-gas-blob-intel",
+        "x-service": "evm-gas-blob-intel.onrender.com",
+        "x-tags": [
+          "l2",
+          "base",
+          "arbitrum",
+          "optimism",
+          "polygon"
+        ]
+      }
+    },
+    "/v1/execution-cost-brief": {
+      "servers": [
+        {
+          "url": "https://evm-gas-blob-intel.onrender.com",
+          "description": "evm-gas-blob-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_execution_cost_brief",
+        "tags": [
+          "network-fees-execution"
+        ],
+        "summary": "Use when you need an execution-cost brief before sending a transaction: combines live Ethereum L1 fees, the blob…",
+        "description": "Use when you need an execution-cost brief before sending a transaction: combines live Ethereum L1 fees, the blob market and L2 fees (Base, Arbitrum, Optimism, Polygon) into a structured agent brief with a cheapest-first ranking, the recommended cheapest chain, the L1-vs-L2 savings multiple and USD…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://evm-gas-blob-intel.onrender.com/v1/execution-cost-brief"
+        },
+        "x-pack": "evm-gas-blob-intel",
+        "x-service": "evm-gas-blob-intel.onrender.com",
+        "x-tags": [
+          "gas",
+          "execution-cost",
+          "l2",
+          "brief",
+          "fees"
+        ]
+      }
+    },
+    "/v1/priority-fees-jito": {
+      "servers": [
+        {
+          "url": "https://solana-network-fees-intel.onrender.com",
+          "description": "solana-network-fees-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_priority_fees_jito",
+        "tags": [
+          "network-fees-execution"
+        ],
+        "summary": "Use when you need live Solana priority fees and Jito tips: getRecentPrioritizationFees percentiles (p25, p50, p75…",
+        "description": "Use when you need live Solana priority fees and Jito tips: getRecentPrioritizationFees percentiles (p25, p50, p75, p90, p99, max, non-zero count, sample size, micro-lamports/CU) plus observed ComputeBudget priority fees decoded from a recent confirmed block, estimated priority fee and total fee…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://solana-network-fees-intel.onrender.com/v1/priority-fees-jito"
+        },
+        "x-pack": "solana-network-fees-intel",
+        "x-service": "solana-network-fees-intel.onrender.com",
+        "x-tags": [
+          "solana",
+          "priority-fees",
+          "jito",
+          "tips",
+          "execution"
+        ]
+      }
+    },
+    "/v1/solana-execution-brief": {
+      "servers": [
+        {
+          "url": "https://solana-network-fees-intel.onrender.com",
+          "description": "solana-network-fees-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_solana_execution_brief",
+        "tags": [
+          "network-fees-execution"
+        ],
+        "summary": "Use when you need a Solana execution call: structured agent brief combining priority fees, Jito tip floor, TPS and…",
+        "description": "Use when you need a Solana execution call: structured agent brief combining priority fees, Jito tip floor, TPS and slot-time health, classifying the congestion regime (low, normal, elevated, congested, extreme), with concrete recommended priority fee (micro-lamports/CU, SOL/USD cost for a 200k-CU…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://solana-network-fees-intel.onrender.com/v1/solana-execution-brief"
+        },
+        "x-pack": "solana-network-fees-intel",
+        "x-service": "solana-network-fees-intel.onrender.com",
+        "x-tags": [
+          "solana",
+          "priority-fees",
+          "jito",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/eth-staking-brief": {
+      "servers": [
+        {
+          "url": "https://eth-staking-lst-intel.onrender.com",
+          "description": "eth-staking-lst-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_eth_staking_brief",
+        "tags": [
+          "staking-restaking"
+        ],
+        "summary": "Use when you need an Ethereum staking call: structured agent brief combining LST peg dislocations (secondary-market…",
+        "description": "Use when you need an Ethereum staking call: structured agent brief combining LST peg dislocations (secondary-market discount/premium > 15 bps flagged as arb watch), yield leader and spread across LSTs, protocol concentration risk (HHI, Lido vs 33.3%), 7d staking flows, beacon epoch stats, a regime…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://eth-staking-lst-intel.onrender.com/v1/eth-staking-brief"
+        },
+        "x-pack": "eth-staking-lst-intel",
+        "x-service": "eth-staking-lst-intel.onrender.com",
+        "x-tags": [
+          "ethereum",
+          "staking",
+          "lst",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/restaking-risk-brief": {
+      "servers": [
+        {
+          "url": "https://restaking-lrt-intel.onrender.com",
+          "description": "restaking-lrt-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_restaking_risk_brief",
+        "tags": [
+          "staking-restaking"
+        ],
+        "summary": "Use when you need a restaking risk call: structured agent brief flagging LRT depeg opportunities (discount/premium >…",
+        "description": "Use when you need a restaking risk call: structured agent brief flagging LRT depeg opportunities (discount/premium > 20 bps vs canonical redemption rate), LRT yield spreads vs base ETH staking (Lido stETH), base restaking and LRT concentration risk (HHI + leader share), a regime label, and a…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://restaking-lrt-intel.onrender.com/v1/restaking-risk-brief"
+        },
+        "x-pack": "restaking-lrt-intel",
+        "x-service": "restaking-lrt-intel.onrender.com",
+        "x-tags": [
+          "ethereum",
+          "restaking",
+          "lrt",
+          "risk",
+          "brief"
+        ]
+      }
+    },
+    "/v1/defi-yields": {
+      "servers": [
+        {
+          "url": "https://defi-funding-yield-intel.onrender.com",
+          "description": "defi-funding-yield-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_defi_yields",
+        "tags": [
+          "defi-yields-funding"
+        ],
+        "summary": "Use when you need the best live DeFi yields on a chain (default Base): DefiLlama yield pools filtered by chain…",
+        "description": "Use when you need the best live DeFi yields on a chain (default Base): DefiLlama yield pools filtered by chain, minimum TVL, stablecoin-only and project, ranked by APY with base/reward APY breakdown, 30d mean APY, TVL, project, symbol, exposure and IL risk. Optional query: chain=Base…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: \"Base\"",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Base"
+              ]
+            },
+            "example": "Base"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 20",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                20
+              ]
+            },
+            "example": 20
+          },
+          {
+            "name": "min_tvl",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 1000000",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                1000000
+              ]
+            },
+            "example": 1000000
+          },
+          {
+            "name": "stablecoin_only",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: false",
+            "schema": {
+              "type": "boolean",
+              "examples": [
+                false
+              ]
+            },
+            "example": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://defi-funding-yield-intel.onrender.com/v1/defi-yields"
+        },
+        "x-pack": "defi-funding-yield-intel",
+        "x-service": "defi-funding-yield-intel.onrender.com",
+        "x-tags": [
+          "defi",
+          "yields",
+          "apy",
+          "base",
+          "defillama"
+        ]
+      }
+    },
+    "/v1/funding-arb": {
+      "servers": [
+        {
+          "url": "https://defi-funding-yield-intel.onrender.com",
+          "description": "defi-funding-yield-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_funding_arb",
+        "tags": [
+          "defi-yields-funding"
+        ],
+        "summary": "Use when you need live perpetual futures funding rates and cross-venue funding-rate arbitrage: normalized 8h and…",
+        "description": "Use when you need live perpetual futures funding rates and cross-venue funding-rate arbitrage: normalized 8h and annualized funding APRs across Hyperliquid, dYdX v4, Gate, Bitget and KuCoin, ranked long/short venue pairs by funding spread, plus top positive/negative funding markets. Optional…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 20",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                20
+              ]
+            },
+            "example": 20
+          },
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: \"BTC,ETH,SOL\"",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "BTC,ETH,SOL"
+              ]
+            },
+            "example": "BTC,ETH,SOL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://defi-funding-yield-intel.onrender.com/v1/funding-arb"
+        },
+        "x-pack": "defi-funding-yield-intel",
+        "x-service": "defi-funding-yield-intel.onrender.com",
+        "x-tags": [
+          "funding",
+          "perpetuals",
+          "arbitrage",
+          "hyperliquid",
+          "defi"
+        ]
+      }
+    },
+    "/v1/lending-rates-top": {
+      "servers": [
+        {
+          "url": "https://defi-lending-liq-intel.onrender.com",
+          "description": "defi-lending-liq-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_lending_rates_top",
+        "tags": [
+          "defi-lending"
+        ],
+        "summary": "Use when you need current DeFi lending rates: top supply APYs, top and cheapest borrow APYs, net borrow-supply spread…",
+        "description": "Use when you need current DeFi lending rates: top supply APYs, top and cheapest borrow APYs, net borrow-supply spread, TVL, total supplied/borrowed, available liquidity and utilization across major lending protocols (Aave, Morpho, Compound, Spark, Venus, Kamino, Euler, Fluid...) and chains, plus…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://defi-lending-liq-intel.onrender.com/v1/lending-rates-top"
+        },
+        "x-pack": "defi-lending-liq-intel",
+        "x-service": "defi-lending-liq-intel.onrender.com",
+        "x-tags": [
+          "defi",
+          "lending",
+          "apy",
+          "borrow-rates",
+          "supply-rates"
+        ]
+      }
+    },
+    "/v1/borrow-stress-brief": {
+      "servers": [
+        {
+          "url": "https://defi-lending-liq-intel.onrender.com",
+          "description": "defi-lending-liq-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_borrow_stress_brief",
+        "tags": [
+          "defi-lending"
+        ],
+        "summary": "Use when you need a DeFi lending stress brief: overall 0-100 lending stress score and level with components, aggregate…",
+        "description": "Use when you need a DeFi lending stress brief: overall 0-100 lending stress score and level with components, aggregate utilization, borrow-cost spikes, 1d supply APY jumps, kink-zone pool count and borrowed/supplied USD at risk, top stressed pools, top stablecoin carry signals, de-risk signals…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://defi-lending-liq-intel.onrender.com/v1/borrow-stress-brief"
+        },
+        "x-pack": "defi-lending-liq-intel",
+        "x-service": "defi-lending-liq-intel.onrender.com",
+        "x-tags": [
+          "defi",
+          "lending",
+          "stress",
+          "borrow-cost",
+          "liquidation-risk"
+        ]
+      }
+    },
+    "/v1/protocol-revenue": {
+      "servers": [
+        {
+          "url": "https://defi-fees-dex-intel.onrender.com",
+          "description": "defi-fees-dex-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_protocol_revenue",
+        "tags": [
+          "defi-fundamentals"
+        ],
+        "summary": "Use when you need live DeFi protocol fundamentals: 24h/7d/30d fees and protocol revenue per protocol, revenue-to-fee…",
+        "description": "Use when you need live DeFi protocol fundamentals: 24h/7d/30d fees and protocol revenue per protocol, revenue-to-fee take rate, 1d/7d/1m fee and revenue change, 7d momentum, annualized run-rate, plus market totals and top categories by fees. Optional query: chain=Base category=Lending limit=30…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 30",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                30
+              ]
+            },
+            "example": 30
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://defi-fees-dex-intel.onrender.com/v1/protocol-revenue"
+        },
+        "x-pack": "defi-fees-dex-intel",
+        "x-service": "defi-fees-dex-intel.onrender.com",
+        "x-tags": [
+          "defi",
+          "fees",
+          "revenue",
+          "fundamentals",
+          "defillama"
+        ]
+      }
+    },
+    "/v1/protocol-risk-brief": {
+      "servers": [
+        {
+          "url": "https://defi-security-gov-intel.onrender.com",
+          "description": "defi-security-gov-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_protocol_risk_brief",
+        "tags": [
+          "security-governance"
+        ],
+        "summary": "Use when you need a protocol risk brief combining DefiLlama historical hack exposure (all-time / 365d / 90d incidents…",
+        "description": "Use when you need a protocol risk brief combining DefiLlama historical hack exposure (all-time / 365d / 90d incidents and losses, last and largest incident, techniques, recent incidents) with live Snapshot governance (active, pending and recently closed proposals), market-wide context, a…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://defi-security-gov-intel.onrender.com/v1/protocol-risk-brief"
+        },
+        "x-pack": "defi-security-gov-intel",
+        "x-service": "defi-security-gov-intel.onrender.com",
+        "x-tags": [
+          "defi",
+          "security",
+          "risk-brief",
+          "governance",
+          "protocol-risk"
+        ]
+      }
+    },
+    "/v1/token-security": {
+      "servers": [
+        {
+          "url": "https://dex-token-risk-intel.onrender.com",
+          "description": "dex-token-risk-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_token_security",
+        "tags": [
+          "dex-token-risk"
+        ],
+        "summary": "Use when you need a token rug-risk / honeypot check: GoPlus Security contract flags (honeypot, cannot sell all…",
+        "description": "Use when you need a token rug-risk / honeypot check: GoPlus Security contract flags (honeypot, cannot sell all, buy/sell/transfer tax, open source, proxy, mintable, owner and renounced status, hidden owner, balance-changing owner, pausable, blacklist, modifiable tax), holder concentration, LP lock…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: \"base\"",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "base"
+              ]
+            },
+            "example": "base"
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: \"0x4200000000000000000000000000000000000006\"",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "0x4200000000000000000000000000000000000006"
+              ]
+            },
+            "example": "0x4200000000000000000000000000000000000006"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://dex-token-risk-intel.onrender.com/v1/token-security"
+        },
+        "x-pack": "dex-token-risk-intel",
+        "x-service": "dex-token-risk-intel.onrender.com",
+        "x-tags": [
+          "crypto",
+          "dex",
+          "token-security",
+          "rug-risk",
+          "honeypot"
+        ]
+      }
+    },
+    "/v1/rwa-allocation-brief": {
+      "servers": [
+        {
+          "url": "https://rwa-treasuries-intel.onrender.com",
+          "description": "rwa-treasuries-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_rwa_allocation_brief",
+        "tags": [
+          "rwa-treasuries"
+        ],
+        "summary": "Use when you need an RWA allocation call: structured agent brief combining tokenized RWA AUM inflows/outflows and…",
+        "description": "Use when you need an RWA allocation call: structured agent brief combining tokenized RWA AUM inflows/outflows and leaders, tokenized T-bill vs off-chain 3M Treasury yield spread, DeFi stablecoin vs tokenized T-bill yield comparison, PAXG vs XAUT gold-peg arb watch (>25 bps), an allocation signal…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://rwa-treasuries-intel.onrender.com/v1/rwa-allocation-brief"
+        },
+        "x-pack": "rwa-treasuries-intel",
+        "x-service": "rwa-treasuries-intel.onrender.com",
+        "x-tags": [
+          "rwa",
+          "tbills",
+          "gold",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/stablecoin-peg-risk": {
+      "servers": [
+        {
+          "url": "https://stablecoin-chain-flow-intel.onrender.com",
+          "description": "stablecoin-chain-flow-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_stablecoin_peg_risk",
+        "tags": [
+          "stablecoins-flows"
+        ],
+        "summary": "Use when you need live stablecoin depeg risk: price vs peg deviation in bps (USD pegs and non-USD fiat pegs via FX…",
+        "description": "Use when you need live stablecoin depeg risk: price vs peg deviation in bps (USD pegs and non-USD fiat pegs via FX reference rates), peg status, 1d/7d/30d circulating supply change, circulating market cap, peg type and mechanism, top chains, and stablecoins ranked by a transparent depeg risk score…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 30",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                30
+              ]
+            },
+            "example": 30
+          },
+          {
+            "name": "min_mcap_usd",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 10000000",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                10000000
+              ]
+            },
+            "example": 10000000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://stablecoin-chain-flow-intel.onrender.com/v1/stablecoin-peg-risk"
+        },
+        "x-pack": "stablecoin-chain-flow-intel",
+        "x-service": "stablecoin-chain-flow-intel.onrender.com",
+        "x-tags": [
+          "stablecoin",
+          "depeg",
+          "peg",
+          "risk",
+          "defillama"
+        ]
+      }
+    },
+    "/v1/chain-capital-rotation": {
+      "servers": [
+        {
+          "url": "https://stablecoin-chain-flow-intel.onrender.com",
+          "description": "stablecoin-chain-flow-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_chain_capital_rotation",
+        "tags": [
+          "stablecoins-flows"
+        ],
+        "summary": "Use when you want a ranked capital rotation report across L1s/L2s (Base, Ethereum, Arbitrum, Solana, Optimism, ...)…",
+        "description": "Use when you want a ranked capital rotation report across L1s/L2s (Base, Ethereum, Arbitrum, Solana, Optimism, ...): chain TVL, stablecoin market cap and 1d/7d/30d stablecoin supply change, bridge volume and net bridge flow, combined into a rotation score and inflow/outflow label, with top…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 25",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                25
+              ]
+            },
+            "example": 25
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://stablecoin-chain-flow-intel.onrender.com/v1/chain-capital-rotation"
+        },
+        "x-pack": "stablecoin-chain-flow-intel",
+        "x-service": "stablecoin-chain-flow-intel.onrender.com",
+        "x-tags": [
+          "chain",
+          "tvl",
+          "capital-rotation",
+          "stablecoin",
+          "bridge"
+        ]
+      }
+    },
+    "/v1/perp-dex-brief": {
+      "servers": [
+        {
+          "url": "https://perp-dex-intel.onrender.com",
+          "description": "perp-dex-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_perp_dex_brief",
+        "tags": [
+          "derivatives-microstructure"
+        ],
+        "summary": "Use when you need a perp DEX market call: structured agent brief combining perp DEX volume leaders and liquidity…",
+        "description": "Use when you need a perp DEX market call: structured agent brief combining perp DEX volume leaders and liquidity concentration (HHI + leader share), top cross-DEX funding-arb trades (long/short legs + net annualized APR), top single-venue cash-and-carry funding plays, a regime label, and a concise…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://perp-dex-intel.onrender.com/v1/perp-dex-brief"
+        },
+        "x-pack": "perp-dex-intel",
+        "x-service": "perp-dex-intel.onrender.com",
+        "x-tags": [
+          "defi",
+          "perp-dex",
+          "funding-rate",
+          "arbitrage",
+          "brief"
+        ]
+      }
+    },
+    "/v1/oi-leaderboard": {
+      "servers": [
+        {
+          "url": "https://crypto-oi-orderbook-intel.onrender.com",
+          "description": "crypto-oi-orderbook-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_oi_leaderboard",
+        "tags": [
+          "derivatives-microstructure"
+        ],
+        "summary": "Use when you need live cross-venue crypto perpetual open interest: open interest (USD), 24h volume (USD), OI/volume…",
+        "description": "Use when you need live cross-venue crypto perpetual open interest: open interest (USD), 24h volume (USD), OI/volume ratio, mark/index basis (bps) and funding across Hyperliquid, dYdX v4, Gate, Bitget and KuCoin, aggregated per symbol and ranked by total open interest, with per-venue breakdown and…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Optional query parameter. Example: 25",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                25
+              ]
+            },
+            "example": 25
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://crypto-oi-orderbook-intel.onrender.com/v1/oi-leaderboard"
+        },
+        "x-pack": "crypto-oi-orderbook-intel",
+        "x-service": "crypto-oi-orderbook-intel.onrender.com",
+        "x-tags": [
+          "open-interest",
+          "perpetuals",
+          "derivatives",
+          "hyperliquid",
+          "crypto"
+        ]
+      }
+    },
+    "/v1/macro-regime-snapshot": {
+      "servers": [
+        {
+          "url": "https://macro-crypto-regime-intel.onrender.com",
+          "description": "macro-crypto-regime-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_macro_regime_snapshot",
+        "tags": [
+          "macro-regime"
+        ],
+        "summary": "Use when you need a unified macro-crypto regime read: US Treasury yields/curve and yield pressure combined with crypto…",
+        "description": "Use when you need a unified macro-crypto regime read: US Treasury yields/curve and yield pressure combined with crypto spot breadth and Hyperliquid funding/OI posture into a risk-on / neutral / risk-off classification with a 0-100 regime score, confidence, component scores, key drivers and a…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://macro-crypto-regime-intel.onrender.com/v1/macro-regime-snapshot"
+        },
+        "x-pack": "macro-crypto-regime-intel",
+        "x-service": "macro-crypto-regime-intel.onrender.com",
+        "x-tags": [
+          "macro",
+          "crypto",
+          "regime",
+          "risk-on",
+          "risk-off"
+        ]
+      }
+    },
+    "/v1/market-regime-brief": {
+      "servers": [
+        {
+          "url": "https://crypto-sentiment-regime-intel.onrender.com",
+          "description": "crypto-sentiment-regime-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_market_regime_brief",
+        "tags": [
+          "market-regime-sentiment"
+        ],
+        "summary": "Use when you need a crypto market regime call: structured agent brief combining sentiment, dominance, sector rotation…",
+        "description": "Use when you need a crypto market regime call: structured agent brief combining sentiment, dominance, sector rotation and stablecoin/TVL liquidity momentum, classifying the regime as risk-on, risk-off, btc-dominance-squeeze, alt-rotation or neutral-chop with numeric regime score, confidence…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://crypto-sentiment-regime-intel.onrender.com/v1/market-regime-brief"
+        },
+        "x-pack": "crypto-sentiment-regime-intel",
+        "x-service": "crypto-sentiment-regime-intel.onrender.com",
+        "x-tags": [
+          "crypto",
+          "regime",
+          "risk-on",
+          "risk-off",
+          "brief"
+        ]
+      }
+    },
+    "/v1/event-consensus-brief": {
+      "servers": [
+        {
+          "url": "https://prediction-odds-arb-intel.onrender.com",
+          "description": "prediction-odds-arb-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_event_consensus_brief",
+        "tags": [
+          "prediction-markets"
+        ],
+        "summary": "Use when you need a prediction market consensus brief across Polymarket and Kalshi: volume-weighted cross-venue…",
+        "description": "Use when you need a prediction market consensus brief across Polymarket and Kalshi: volume-weighted cross-venue consensus probabilities for matched markets, venue disagreement alerts (>= 5pp), venue totals (markets, 24h volume, liquidity / open interest), category breakdown, top markets per venue…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://prediction-odds-arb-intel.onrender.com/v1/event-consensus-brief"
+        },
+        "x-pack": "prediction-odds-arb-intel",
+        "x-service": "prediction-odds-arb-intel.onrender.com",
+        "x-tags": [
+          "prediction-markets",
+          "polymarket",
+          "kalshi",
+          "consensus",
+          "brief"
+        ]
+      }
+    },
+    "/v1/upcoming-unlocks": {
+      "servers": [
+        {
+          "url": "https://token-unlocks-emissions-intel.onrender.com",
+          "description": "token-unlocks-emissions-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_upcoming_unlocks",
+        "tags": [
+          "token-unlocks"
+        ],
+        "summary": "Use when you need upcoming crypto token unlocks and emissions: vesting cliffs, recurring cliffs and linear emissions…",
+        "description": "Use when you need upcoming crypto token unlocks and emissions: vesting cliffs, recurring cliffs and linear emissions over the next 7/30/90 days from DeFiLlama unlock schedules, priced with live CoinGecko data, ranked by USD value and by % of circulating supply, with unlock date, days to unlock…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.01,
+          "price_atomic": "10000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://token-unlocks-emissions-intel.onrender.com/v1/upcoming-unlocks"
+        },
+        "x-pack": "token-unlocks-emissions-intel",
+        "x-service": "token-unlocks-emissions-intel.onrender.com",
+        "x-tags": [
+          "token-unlocks",
+          "vesting",
+          "cliff",
+          "emissions",
+          "supply"
+        ]
+      }
+    },
+    "/v1/base-ecosystem-brief": {
+      "servers": [
+        {
+          "url": "https://clearca-base-intel.onrender.com",
+          "description": "clearca-base-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_base_ecosystem_brief",
+        "tags": [
+          "chain-ecosystem"
+        ],
+        "summary": "Use when you need a Base ecosystem call: structured agent brief combining Base TVL rank and top protocols, stablecoin…",
+        "description": "Use when you need a Base ecosystem call: structured agent brief combining Base TVL rank and top protocols, stablecoin supply and capital-flow signal, top Base yield pools, live Base gas, and live PayAI x402 Bazaar agent-economy stats (indexed x402 resource count), with a concise agent_brief…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://clearca-base-intel.onrender.com/v1/base-ecosystem-brief"
+        },
+        "x-pack": "base-ecosystem-intel",
+        "x-service": "clearca-base-intel.onrender.com",
+        "x-tags": [
+          "base",
+          "ecosystem",
+          "x402",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/ethereum-ecosystem-brief": {
+      "servers": [
+        {
+          "url": "https://eth-staking-lst-intel.onrender.com",
+          "description": "eth-staking-lst-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_ethereum_ecosystem_brief",
+        "tags": [
+          "chain-ecosystem"
+        ],
+        "summary": "Use when you need an Ethereum ecosystem call: structured agent brief combining the Ethereum capital-flow signal…",
+        "description": "Use when you need an Ethereum ecosystem call: structured agent brief combining the Ethereum capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDT/USDC dominance, and top Ethereum yield pools, with a concise agent_brief…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://eth-staking-lst-intel.onrender.com/v1/ethereum-ecosystem-brief"
+        },
+        "x-pack": "ethereum-ecosystem-intel",
+        "x-service": "eth-staking-lst-intel.onrender.com",
+        "x-tags": [
+          "ethereum",
+          "ecosystem",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/solana-ecosystem-brief": {
+      "servers": [
+        {
+          "url": "https://solana-network-fees-intel.onrender.com",
+          "description": "solana-network-fees-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_solana_ecosystem_brief",
+        "tags": [
+          "chain-ecosystem"
+        ],
+        "summary": "Use when you need a Solana ecosystem call: structured agent brief combining the Solana capital-flow signal (inflows /…",
+        "description": "Use when you need a Solana ecosystem call: structured agent brief combining the Solana capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Solana yield pools, with a concise agent_brief paragraph…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://solana-network-fees-intel.onrender.com/v1/solana-ecosystem-brief"
+        },
+        "x-pack": "solana-ecosystem-intel",
+        "x-service": "solana-network-fees-intel.onrender.com",
+        "x-tags": [
+          "solana",
+          "ecosystem",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/arbitrum-ecosystem-brief": {
+      "servers": [
+        {
+          "url": "https://stablecoin-chain-flow-intel.onrender.com",
+          "description": "stablecoin-chain-flow-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_arbitrum_ecosystem_brief",
+        "tags": [
+          "chain-ecosystem"
+        ],
+        "summary": "Use when you need an Arbitrum ecosystem call: structured agent brief combining the Arbitrum capital-flow signal…",
+        "description": "Use when you need an Arbitrum ecosystem call: structured agent brief combining the Arbitrum capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Arbitrum yield pools, with a concise agent_brief…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://stablecoin-chain-flow-intel.onrender.com/v1/arbitrum-ecosystem-brief"
+        },
+        "x-pack": "arbitrum-ecosystem-intel",
+        "x-service": "stablecoin-chain-flow-intel.onrender.com",
+        "x-tags": [
+          "arbitrum",
+          "ecosystem",
+          "brief",
+          "agent"
+        ]
+      }
+    },
+    "/v1/hyperliquid-ecosystem-brief": {
+      "servers": [
+        {
+          "url": "https://perp-dex-intel.onrender.com",
+          "description": "perp-dex-intel"
+        }
+      ],
+      "get": {
+        "operationId": "get_v1_hyperliquid_ecosystem_brief",
+        "tags": [
+          "chain-ecosystem"
+        ],
+        "summary": "Use when you need a Hyperliquid ecosystem call: structured agent brief combining the Hyperliquid capital-flow signal…",
+        "description": "Use when you need a Hyperliquid ecosystem call: structured agent brief combining the Hyperliquid capital-flow signal (inflows / outflows / neutral), TVL rank, top protocols and concentration (HHI), stablecoin supply and USDC/USDT dominance, and top Hyperliquid yield pools, with a concise…",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment verified and settled. JSON result.",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "400": {
+            "description": "Invalid query parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-x402": {
+          "x402Version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_symbol": "USDC",
+          "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+          "price_usdc": 0.02,
+          "price_atomic": "20000",
+          "facilitator": "https://facilitator.payai.network",
+          "resource": "https://perp-dex-intel.onrender.com/v1/hyperliquid-ecosystem-brief"
+        },
+        "x-pack": "hyperliquid-ecosystem-intel",
+        "x-service": "perp-dex-intel.onrender.com",
+        "x-tags": [
+          "hyperliquid",
+          "ecosystem",
+          "brief",
+          "agent"
+        ]
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PaymentSignature": {
+        "name": "PAYMENT-SIGNATURE",
+        "in": "header",
+        "required": false,
+        "description": "Base64-encoded x402 v2 PaymentPayload signed by the payer's wallet. Omit it to receive the HTTP 402 challenge; send it on the retry to pay and receive HTTP 200.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "headers": {
+      "PaymentRequired": {
+        "description": "Base64-encoded x402 v2 PaymentRequired object (see the PaymentRequired schema).",
+        "schema": {
+          "type": "string",
+          "contentEncoding": "base64"
+        }
+      },
+      "PaymentResponse": {
+        "description": "Base64-encoded x402 settlement response (success, transaction hash, network, payer).",
+        "schema": {
+          "type": "string",
+          "contentEncoding": "base64"
+        }
+      }
+    },
+    "schemas": {
+      "PaymentRequirements": {
+        "type": "object",
+        "description": "One acceptable payment option (x402 v2).",
+        "required": [
+          "scheme",
+          "network",
+          "asset",
+          "amount",
+          "payTo"
+        ],
+        "properties": {
+          "scheme": {
+            "type": "string",
+            "const": "exact"
+          },
+          "network": {
+            "type": "string",
+            "description": "CAIP-2 network id",
+            "examples": [
+              "eip155:8453"
+            ]
+          },
+          "asset": {
+            "type": "string",
+            "description": "Token contract address"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Price in atomic units (USDC has 6 decimals)"
+          },
+          "payTo": {
+            "type": "string",
+            "description": "Recipient address"
+          },
+          "maxTimeoutSeconds": {
+            "type": "integer"
+          },
+          "extra": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "PaymentRequired": {
+        "type": "object",
+        "description": "x402 v2 PaymentRequired object, base64-encoded in the PAYMENT-REQUIRED response header.",
+        "required": [
+          "x402Version",
+          "accepts"
+        ],
+        "properties": {
+          "x402Version": {
+            "type": "integer",
+            "const": 2
+          },
+          "error": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "description": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              },
+              "serviceName": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "accepts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentRequirements"
+            }
+          },
+          "extensions": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "PaymentRequiredBody": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "examples": [
+              "Payment required"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "JsonResponse": {
+        "type": "object",
+        "description": "Endpoint-specific JSON payload.",
+        "additionalProperties": true
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "detail": {}
+        },
+        "additionalProperties": true
+      }
+    },
+    "responses": {
+      "PaymentRequired": {
+        "description": "Payment Required. Decode the PAYMENT-REQUIRED header to get the x402 v2 payment requirements, sign, and retry with PAYMENT-SIGNATURE.",
+        "headers": {
+          "PAYMENT-REQUIRED": {
+            "$ref": "#/components/headers/PaymentRequired"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PaymentRequiredBody"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-x402": {
+    "x402Version": 2,
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "network_name": "Base mainnet",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "asset_symbol": "USDC",
+    "payTo": "0xe079A87621f74467A4b3B8411cEe3a1C536245da",
+    "facilitator": "https://facilitator.payai.network",
+    "bazaar_discovery": "https://facilitator.payai.network/discovery/resources"
+  },
+  "x-catalog-generated-at": "2026-12-24T15:36:35+00:00",
+  "x-gpt-actions": {
+    "max_operations": 30,
+    "selected_operations": 30,
+    "selection": "highest-demand DeFi, crypto, macro and chain endpoints",
+    "full_spec": "https://git2thechoppa.github.io/public-data-desk-x402/openapi.json"
+  }
+}
