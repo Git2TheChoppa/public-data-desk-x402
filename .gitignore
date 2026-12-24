@@ -10,3 +10,5 @@ python/dist/
 __pycache__/
 .pytest_cache/
 .venv/
+ts/dist/
+ts/*.tgz

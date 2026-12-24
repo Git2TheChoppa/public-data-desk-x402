@@ -1,0 +1,64 @@
+{
+  "name": "public-data-desk-x402",
+  "version": "0.1.0",
+  "description": "TypeScript/JavaScript SDK for Public Data Desk pay-per-call x402 APIs (Base mainnet USDC), with Vercel AI SDK, OpenAI and Anthropic tool adapters. Bundles the live endpoint catalog.",
+  "license": "MIT",
+  "author": "Public Data Desk",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./adapters/vercel-ai": {
+      "types": "./dist/src/adapters/vercel-ai.d.ts",
+      "import": "./dist/src/adapters/vercel-ai.js"
+    },
+    "./adapters/openai": {
+      "types": "./dist/src/adapters/openai.d.ts",
+      "import": "./dist/src/adapters/openai.js"
+    },
+    "./adapters/anthropic": {
+      "types": "./dist/src/adapters/anthropic.d.ts",
+      "import": "./dist/src/adapters/anthropic.js"
+    },
+    "./data/catalog.json": "./dist/data/catalog.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-catalog.mjs",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "x402",
+    "base",
+    "usdc",
+    "crypto-api",
+    "defi",
+    "ai-agents",
+    "vercel-ai-sdk",
+    "openai",
+    "anthropic",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Git2TheChoppa/public-data-desk-x402.git",
+    "directory": "ts"
+  },
+  "homepage": "https://git2thechoppa.github.io/public-data-desk-x402/",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

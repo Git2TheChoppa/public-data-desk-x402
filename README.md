@@ -6,6 +6,7 @@
 - **No API keys, no accounts, no subscriptions.** Your wallet signs each payment.
 - **Prices:** $0.01 or $0.02 USDC per call.
 - **Discovery:** indexed in the [PayAI x402 Bazaar](https://facilitator.payai.network/discovery/resources) · machine-readable [`catalog.json`](catalog.json) · [`llms.txt`](llms.txt).
+- **TypeScript / JavaScript SDK** (`ts/`) with Vercel AI SDK, OpenAI and Anthropic tool adapters.
 - **MCP server** included ([`mcp/`](mcp/)) so any MCP client can search and call every endpoint.
 - **Interactive directory:** browse, search and filter all 186 endpoints at **https://git2thechoppa.github.io/public-data-desk-x402/** (with copy-paste curl, TypeScript, Python and MCP snippets for every endpoint).
 
@@ -132,6 +133,25 @@ tools = get_openai_agent_tools(client)
 ```
 
 Only catalogued `https://*.onrender.com` endpoints can be called; other URLs are rejected before any request is sent.
+
+## TypeScript / JavaScript SDK & agent tool adapters
+
+[`ts/`](ts/) ships `public-data-desk-x402`: a zero-dependency ESM client with bundled `catalog.json`, plus drop-in tool definitions for the **Vercel AI SDK**, **OpenAI Node SDK** and **Anthropic Tool Use**.
+
+```ts
+import { PublicDataDeskClient, getVercelAiTools } from "public-data-desk-x402";
+
+const client = new PublicDataDeskClient();            // pass { fetchImpl: wrapFetchWithPayment(fetch, x402) } to pay automatically
+client.searchEndpoints({ query: "base tvl", maxPriceUsdc: 0.01, limit: 5 });
+await client.inspect402("/v1/btc-network-brief");      // free: decoded PAYMENT-REQUIRED
+await client.call("/v1/btc-network-brief");            // without payment: structured 402 requirements
+
+const tools = getVercelAiTools(client);               // search_public_data_desk, call_public_data_desk
+// OpenAI:    getOpenAiTools(client)    + handleOpenAiToolCall(client, toolCall)
+// Anthropic: getAnthropicTools(client) + handleAnthropicToolUse(client, toolUse)
+```
+
+See [`ts/README.md`](ts/README.md) for full usage.
 
 ## MCP server
 
