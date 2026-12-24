@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://git2thechoppa.github.io/public-data-desk-x402/sitemap.xml

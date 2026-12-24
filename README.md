@@ -7,6 +7,7 @@
 - **Prices:** $0.01 or $0.02 USDC per call.
 - **Discovery:** indexed in the [PayAI x402 Bazaar](https://facilitator.payai.network/discovery/resources) · machine-readable [`catalog.json`](catalog.json) · [`llms.txt`](llms.txt).
 - **MCP server** included ([`mcp/`](mcp/)) so any MCP client can search and call every endpoint.
+- **Interactive directory:** browse, search and filter all 186 endpoints at **https://git2thechoppa.github.io/public-data-desk-x402/** (with copy-paste curl, TypeScript, Python and MCP snippets for every endpoint).
 
 | | |
 | --- | --- |

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Data Desk x402 APIs — 186 pay-per-call crypto &amp; DeFi endpoints (USDC on Base)</title>
+<meta name="description" content="Interactive directory of 186 live Public Data Desk pay-per-call x402 APIs across 64 data packs: crypto, DeFi, chain-ecosystem and market intelligence, priced $0.01–$0.02 USDC per call on Base mainnet. No API keys. curl, TypeScript, Python and MCP snippets.">
+<meta name="author" content="Public Data Desk">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://git2thechoppa.github.io/public-data-desk-x402/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Public Data Desk">
+<meta property="og:title" content="Public Data Desk x402 APIs — 186 pay-per-call endpoints">
+<meta property="og:description" content="Search and filter 186 live x402 pay-per-call APIs for crypto, DeFi and on-chain intelligence. $0.01–$0.02 USDC per call on Base mainnet, no API keys.">
+<meta property="og:url" content="https://git2thechoppa.github.io/public-data-desk-x402/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Public Data Desk x402 APIs — 186 pay-per-call endpoints">
+<meta name="twitter:description" content="Search and filter 186 live x402 pay-per-call APIs for crypto, DeFi and on-chain intelligence. $0.01–$0.02 USDC per call on Base mainnet.">
+<link rel="alternate" type="application/json" title="catalog.json" href="catalog.json">
+<link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"DataCatalog","name":"Public Data Desk x402 APIs","url":"https://git2thechoppa.github.io/public-data-desk-x402/","description":"186 live pay-per-call x402 HTTP APIs for crypto, DeFi, chain-ecosystem and market intelligence, paid in USDC on Base mainnet.","provider":{"@type":"Organization","name":"Public Data Desk"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://git2thechoppa.github.io/public-data-desk-x402/catalog.json"}]}
+</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--amber:#d29922;--code:#0a0e14}
+@media (prefers-color-scheme: light){:root{--bg:#ffffff;--panel:#f6f8fa;--panel2:#eef2f6;--border:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0969da;--green:#1a7f37;--amber:#9a6700;--code:#f6f8fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.hero{border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));padding:40px 0 28px}
+.brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:32px;line-height:1.2;margin:8px 0 10px}
+.lead{color:var(--muted);max-width:820px;margin:0 0 18px;font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--text);font-size:15px;margin-right:4px}
+.navlinks{display:flex;flex-wrap:wrap;gap:8px}
+.btn,.navlinks a{display:inline-block;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.navlinks a:hover{text-decoration:none;border-color:var(--accent)}
+section{padding:28px 0;border-bottom:1px solid var(--border)}
+h2{font-size:22px;margin:0 0 14px}
+h3{font-size:15px;margin:18px 0 8px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.snip{position:relative;margin:6px 0 12px}
+pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow:auto;font-size:12.5px;margin:0;white-space:pre}
+.copy{position:absolute;top:6px;right:6px;font-size:11.5px;padding:3px 9px;border-radius:5px;border:1px solid var(--border);background:var(--panel2);color:var(--text);cursor:pointer}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:grid;grid-template-columns:1fr 220px auto;gap:10px;align-items:center;border-bottom:1px solid var(--border)}
+input[type=search],select{width:100%;padding:9px 12px;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:14px;font-family:inherit}
+.prices{display:flex;gap:6px}
+.prices button{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.prices button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--muted);font-size:13px;margin:12px 0}
+.card{border:1px solid var(--border);border-radius:10px;background:var(--panel);margin:0 0 12px}
+.card summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.card summary::-webkit-details-marker{display:none}
+.path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:600;word-break:break-all}
+.svc{color:var(--muted);font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-size:11.5px;border:1px solid var(--border);border-radius:999px;padding:2px 8px;color:var(--muted);white-space:nowrap}
+.badge.price{color:var(--green);border-color:var(--green);font-weight:600}
+.badge.method{color:var(--accent);border-color:var(--accent)}
+.body{padding:0 14px 14px;border-top:1px solid var(--border)}
+.desc{margin:10px 0;color:var(--text)}
+.meta{font-size:12.5px;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin:8px 0 4px}
+.tabs button{font-size:12px;border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:5px;padding:3px 9px;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.linkcard{border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--panel)}
+.linkcard h3{margin:0 0 6px}
+.linkcard p{margin:0;color:var(--muted);font-size:13.5px}
+.kv{font-size:13px}.kv code{font-size:12.5px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.controls{grid-template-columns:1fr}.card summary{grid-template-columns:1fr}.badges{justify-content:flex-start}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="brand">Public Data Desk</div>
+<h1>Public Data Desk x402 API directory</h1>
+<p class="lead">186 live pay-per-call HTTP APIs across 64 data packs for crypto, DeFi, chain-ecosystem, market and on-chain intelligence. Pay per call in USDC on Base mainnet via the open <a href="https://www.x402.org/">x402</a> protocol. No API keys, no accounts, no subscriptions.</p>
+<div class="stats" id="stats">
+ <div class="stat"><b id="s-eps">186</b>endpoints</div>
+ <div class="stat"><b id="s-packs">64</b>data packs</div>
+ <div class="stat"><b id="s-svc">24</b>services</div>
+ <div class="stat"><b>$0.01–$0.02</b>USDC per call</div>
+ <div class="stat"><b>Base</b>mainnet · <code>eip155:8453</code></div>
+</div>
+<nav class="navlinks" aria-label="Resources">
+ <a href="#directory">Browse endpoints</a>
+ <a href="#quickstart">Quickstart</a>
+ <a href="#resources">Resources</a>
+ <a href="https://github.com/Git2TheChoppa/public-data-desk-x402">GitHub repo</a>
+ <a href="catalog.json">catalog.json</a>
+ <a href="llms.txt">llms.txt</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<section id="quickstart">
+<h2>Quickstart</h2>
+<p>Call an endpoint without payment and the server replies <code>HTTP 402 Payment Required</code> with a base64 <code>PAYMENT-REQUIRED</code> header. An x402 client signs a USDC authorization on Base and retries with <code>PAYMENT-SIGNATURE</code>; the facilitator verifies and settles, and you get <code>HTTP 200</code> with JSON.</p>
+<p class="kv">Network <code>eip155:8453</code> · Asset <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code> (USDC) · payTo <code>0xe079A87621f74467A4b3B8411cEe3a1C536245da</code> · Facilitator <a href="https://facilitator.payai.network">facilitator.payai.network</a></p>
+<h3>Inspect a 402 with curl</h3>
+<div class="snip"><button class="copy" type="button">Copy</button><pre id="q-curl">curl -i https://btc-mempool-network-intel.onrender.com/v1/mempool-fees</pre></div>
+<h3>TypeScript (<code>@x402/fetch</code>)</h3>
+<pre>npm install @x402/fetch @x402/evm viem</pre>
+<div class="snip"><button class="copy" type="button">Copy</button><pre id="q-ts"></pre></div>
+<h3>Python (<code>x402</code>)</h3>
+<pre>pip install "x402[evm,requests]" eth-account</pre>
+<div class="snip"><button class="copy" type="button">Copy</button><pre id="q-py"></pre></div>
+<h3>MCP client config (<code>public-data-desk-x402-mcp</code>)</h3>
+<p>Clone the repo, then <code>cd public-data-desk-x402/mcp &amp;&amp; npm install &amp;&amp; npm run build</code>. Add this to Claude Desktop (<code>claude_desktop_config.json</code>), Cursor (<code>.cursor/mcp.json</code>) or any stdio MCP client:</p>
+<div class="snip"><button class="copy" type="button">Copy</button><pre id="q-mcp"></pre></div>
+</section>
+
+<section id="directory">
+<h2>Endpoint directory</h2>
+<div class="controls">
+ <input type="search" id="q" placeholder="Search by keyword, chain, path, pack, tag…" aria-label="Search endpoints" autocomplete="off">
+ <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+ <div class="prices" role="group" aria-label="Filter by price">
+  <button type="button" data-price="" aria-pressed="true">All</button>
+  <button type="button" data-price="0.01" aria-pressed="false">$0.01</button>
+  <button type="button" data-price="0.02" aria-pressed="false">$0.02</button>
+ </div>
+</div>
+<p class="count" id="count" aria-live="polite">Loading catalog…</p>
+<div id="list"></div>
+<noscript><p>Enable JavaScript for live search, or browse <a href="catalog.json">catalog.json</a> / <a href="llms.txt">llms.txt</a>.</p></noscript>
+</section>
+
+<section id="resources">
+<h2>Resources</h2>
+<div class="grid">
+ <div class="linkcard"><h3><a href="https://github.com/Git2TheChoppa/public-data-desk-x402/tree/main/mcp">MCP Server</a></h3><p><code>public-data-desk-x402-mcp</code>: stdio MCP server with <code>search_endpoints</code> and <code>call_x402_endpoint</code> over the bundled catalog.</p></div>
+ <div class="linkcard"><h3><a href="https://facilitator.payai.network/discovery/resources">PayAI x402 Bazaar</a></h3><p>Public x402 discovery index where these endpoints are listed.</p></div>
+ <div class="linkcard"><h3><a href="catalog.json">catalog.json</a> · <a href="llms.txt">llms.txt</a></h3><p>Machine-readable catalog (JSON) and LLM-friendly index of every endpoint, price and category.</p></div>
+ <div class="linkcard"><h3><a href="https://github.com/Git2TheChoppa/public-data-desk-x402">GitHub repository</a></h3><p>Source, README quickstart, MCP server and MIT license.</p></div>
+ <div class="linkcard"><h3><a href="https://apify.com/store">Apify Store</a></h3><p>Apify Store marketplace for ready-made data actors and automations.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© Public Data Desk · MIT License · Data is informational only and not financial advice. · <a href="sitemap.xml">sitemap</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var SAMPLE="https://btc-mempool-network-intel.onrender.com/v1/mempool-fees";
+function ts(u){return 'import { x402Client } from "@x402/core/client";\nimport { wrapFetchWithPayment } from "@x402/fetch";\nimport { ExactEvmScheme } from "@x402/evm/exact/client";\nimport { privateKeyToAccount } from "viem/accounts";\n\n// Load your key from your own secret store; never commit it.\nconst account = privateKeyToAccount(process.env.EVM_PRIVATE_KEY as \`0x\${string}\`);\nconst client = new x402Client().register("eip155:8453", new ExactEvmScheme(account));\nconst fetchWithPayment = wrapFetchWithPayment(fetch, client);\n\nconst res = await fetchWithPayment("'+u+'");\nconsole.log(res.status, await res.json());';}
+function py(u){return 'import os, requests\nfrom eth_account import Account\nfrom x402 import x402ClientSync\nfrom x402.http.clients import x402_requests\nfrom x402.mechanisms.evm import EthAccountSigner\nfrom x402.mechanisms.evm.exact.register import register_exact_evm_client\n\naccount = Account.from_key(os.environ["EVM_PRIVATE_KEY"])  # your own wallet\nclient = x402ClientSync()\nregister_exact_evm_client(client, EthAccountSigner(account))\nsession = x402_requests(client)\n\nr = session.get("'+u+'", timeout=120)\nprint(r.status_code, r.json())';}
+function curl(u){return "curl -i '"+u.replace(/'/g,"")+"'";}
+var MCP=JSON.stringify({mcpServers:{"public-data-desk-x402":{command:"node",args:["/absolute/path/to/public-data-desk-x402/mcp/dist/src/index.js"]}}},null,2);
+function fullUrl(e){var u=e.url;if(e.example_query_params){var qs=new URLSearchParams();Object.keys(e.example_query_params).forEach(function(k){qs.set(k,String(e.example_query_params[k]));});if(qs.toString())u+="?"+qs.toString();}return u;}
+document.getElementById("q-ts").textContent=ts(SAMPLE);
+document.getElementById("q-py").textContent=py(SAMPLE);
+document.getElementById("q-mcp").textContent=MCP;
+
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(function(res,rej){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?res():rej();}catch(e){rej(e);}document.body.removeChild(a);});}
+document.addEventListener("click",function(ev){var b=ev.target.closest(".copy");if(!b)return;var pre=b.parentNode.querySelector("pre");copyText(pre.textContent).then(function(){b.textContent="Copied";b.classList.add("ok");setTimeout(function(){b.textContent="Copy";b.classList.remove("ok");},1400);},function(){b.textContent="Failed";});});
+
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+function snip(text){var d=el("div","snip");var b=el("button","copy","Copy");b.type="button";d.appendChild(b);d.appendChild(el("pre",null,text));return d;}
+function card(e){
+ var d=el("details","card");var s=el("summary");
+ var left=el("div");left.appendChild(el("div","path",e.path));left.appendChild(el("div","svc",e.service));
+ var bd=el("div","badges");bd.appendChild(el("span","badge method",e.method||"GET"));bd.appendChild(el("span","badge price","$"+Number(e.price_usdc).toFixed(2)));bd.appendChild(el("span","badge",e.category));
+ s.appendChild(left);s.appendChild(bd);d.appendChild(s);
+ var body=el("div","body");body.appendChild(el("p","desc",e.description||""));
+ var meta=el("p","meta");var a=el("a",null,e.url);a.href=e.url;a.rel="noopener";meta.appendChild(document.createTextNode("URL: "));meta.appendChild(a);meta.appendChild(document.createTextNode(" · pack: "+e.pack+(e.tags&&e.tags.length?" · tags: "+e.tags.join(", "):"")));
+ if(e.example_query_params)meta.appendChild(document.createTextNode(" · example params: "+JSON.stringify(e.example_query_params)));
+ body.appendChild(meta);
+ var u=fullUrl(e);var kinds=[["curl",curl],["TypeScript",ts],["Python",py],["MCP config",function(){return MCP;}]];
+ var tabs=el("div","tabs");var holder=el("div");var btns=[];
+ kinds.forEach(function(k,i){var b=el("button",null,k[0]);b.type="button";b.setAttribute("aria-selected",i===0?"true":"false");b.addEventListener("click",function(){holder.replaceChildren(snip(k[1](u)));btns.forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false");});});btns.push(b);tabs.appendChild(b);});
+ holder.appendChild(snip(curl(u)));body.appendChild(tabs);body.appendChild(holder);d.appendChild(body);return d;
+}
+var ALL=[],state={q:"",cat:"",price:""};
+function render(){
+ var terms=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+ var out=ALL.filter(function(e){
+  if(state.cat&&e.category!==state.cat)return false;
+  if(state.price&&Number(e.price_usdc).toFixed(2)!==state.price)return false;
+  if(!terms.length)return true;
+  var hay=(e.url+" "+e.path+" "+e.service+" "+e.pack+" "+e.category+" "+(e.description||"")+" "+(e.tags||[]).join(" ")).toLowerCase();
+  return terms.every(function(t){return hay.indexOf(t)!==-1;});
+ });
+ document.getElementById("count").textContent="Showing "+out.length+" of "+ALL.length+" endpoints";
+ var list=document.getElementById("list");var frag=document.createDocumentFragment();
+ out.forEach(function(e){frag.appendChild(card(e));});list.replaceChildren(frag);
+ if(!out.length)list.appendChild(el("p","count","No endpoints match these filters."));
+}
+fetch("catalog.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(c){
+ ALL=c.endpoints||[];
+ if(c.total_packs)document.getElementById("s-packs").textContent=c.total_packs;
+ if(c.total_services)document.getElementById("s-svc").textContent=c.total_services;
+ document.getElementById("s-eps").textContent=ALL.length;
+ var cats={};ALL.forEach(function(e){cats[e.category]=(cats[e.category]||0)+1;});
+ var sel=document.getElementById("cat");Object.keys(cats).sort().forEach(function(k){var o=el("option",null,k+" ("+cats[k]+")");o.value=k;sel.appendChild(o);});
+ render();
+}).catch(function(err){document.getElementById("count").textContent="Could not load catalog.json ("+err.message+").";});
+document.getElementById("q").addEventListener("input",function(ev){state.q=ev.target.value;render();});
+document.getElementById("cat").addEventListener("change",function(ev){state.cat=ev.target.value;render();});
+document.querySelectorAll(".prices button").forEach(function(b){b.addEventListener("click",function(){state.price=b.dataset.price;document.querySelectorAll(".prices button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});render();});});
+})();
+</script>
+</body>
+</html>
