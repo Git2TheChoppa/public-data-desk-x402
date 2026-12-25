@@ -1,5 +1,7 @@
 # public-data-desk-x402-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-git2thechoppa-public-data-desk-x402-b4653fbe/badge.svg)](https://www.tensorblock.co/mcp/servers/github-git2thechoppa-public-data-desk-x402-b4653fbe)
+
 Lightweight stdio [MCP](https://modelcontextprotocol.io/) server for the **Public Data Desk** pay-per-call x402 APIs: crypto, DeFi, chain-ecosystem, market and on-chain intelligence, paid per call in USDC on Base mainnet. No API keys or subscriptions.
 
 The live catalog (`catalog.json`) is bundled, so endpoint discovery needs no network calls.
