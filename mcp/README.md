@@ -56,6 +56,13 @@ Search/filter all live endpoints. Arguments (all optional):
 
 The server never stores or reads private keys.
 
+### When a live host is unavailable
+
+The server always tries the live `*.onrender.com` endpoint first. If the host is unavailable (HTTP 503 with `x-render-routing: suspend`, HTTP 429/502/504, or a network error), the tool still returns clean JSON, never the host's HTML error page:
+
+- **Without `payment_signature`:** returns `source: "catalog-fallback"` with `payment_required: true` and the x402 v2 `payment_requirements` (`accepts[]` with `scheme: exact`, `network: eip155:8453`, Base USDC asset, `payTo`, and the endpoint's exact atomic price) built from the bundled `catalog.json`, plus `payment_requirements_b64` (the same object, base64-encoded like the live `PAYMENT-REQUIRED` header).
+- **With `payment_signature`:** the signature is not submitted anywhere else, so nothing is verified, settled, or charged. Where a direct public upstream exists (DefiLlama chain TVL / yields / stablecoins for the chain packs, mempool.space for Bitcoin fees, SEC EDGAR Form 4 feed for FilingPulse, Polymarket Gamma for PolyEdge movers, DexScreener, Hyperliquid, CoinGecko / alternative.me, public Ethereum and Solana RPCs), the tool returns `source: "upstream-fallback"` with a simplified fresh snapshot and `payment_settled: false`. Otherwise it returns the catalog payment requirements with an explanatory note.
+
 ## Payment details
 
 - Network: `eip155:8453` (Base mainnet)
