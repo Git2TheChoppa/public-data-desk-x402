@@ -1,0 +1,11 @@
+**
+!mcp/
+!mcp/package.json
+!mcp/package-lock.json
+!mcp/tsconfig.json
+!mcp/catalog.json
+!mcp/LICENSE
+!mcp/src/
+!mcp/src/**
+!mcp/test/
+!mcp/test/**

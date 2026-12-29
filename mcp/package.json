@@ -29,7 +29,9 @@
     "usdc",
     "crypto-api",
     "defi",
-    "ai-agents"
+    "ai-agents",
+    "typescript",
+    "sec-edgar"
   ],
   "repository": {
     "type": "git",
@@ -47,5 +49,9 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "typescript": "^5.9.3"
+  },
+  "bugs": {
+    "url": "https://github.com/Git2TheChoppa/public-data-desk-x402/issues",
+    "email": "hello@publicdatadesk.com"
   }
 }

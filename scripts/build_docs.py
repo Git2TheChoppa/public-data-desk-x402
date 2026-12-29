@@ -209,7 +209,26 @@ Responses aggregate public data sources (for example DefiLlama, mempool.space, D
 
 [MIT](LICENSE) © Public Data Desk
 """
-open("README.md", "w").write(readme)
+import os
+
+# Preserve hand-maintained setup, directory links, and conversion sections.
+# Only the catalog-derived category and endpoint tables are regenerated.
+if os.path.exists("README.md"):
+    with open("README.md", encoding="utf-8") as f:
+        existing = f.read()
+    start_marker = "## Categories" + chr(10)
+    end_marker = "## Machine-readable files" + chr(10)
+    if start_marker in existing and end_marker in existing:
+        a = existing.index(start_marker)
+        b = existing.index(end_marker, a)
+        ga = readme.index(start_marker)
+        gb = readme.index(end_marker, ga)
+        readme = existing[:a] + readme[ga:gb] + existing[b:]
+    else:
+        raise SystemExit("README.md is missing generated table markers; refusing to overwrite it.")
+
+with open("README.md", "w", encoding="utf-8") as f:
+    f.write(readme)
 
 # ---------- llms.txt ----------
 L = []

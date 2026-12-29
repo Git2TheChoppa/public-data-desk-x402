@@ -16,7 +16,7 @@ npm test
 
 ## Configure
 
-Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`) or any stdio MCP client:
+Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`), Claude Desktop (`claude_desktop_config.json`) or any stdio MCP client:
 
 ```json
 {

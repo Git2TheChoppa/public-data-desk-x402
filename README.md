@@ -1,5 +1,9 @@
 # Public Data Desk x402 APIs
 
+[![Git2TheChoppa/public-data-desk-x402 MCP server](https://glama.ai/mcp/servers/Git2TheChoppa/public-data-desk-x402/badges/score.svg)](https://glama.ai/mcp/servers/Git2TheChoppa/public-data-desk-x402)
+
+**[Run hosted scrapers on Apify](#hosted-apify-actors-instant-run-pay-per-event) · [Set up Cursor or Claude Desktop](#copy-paste-setup) · [Pay per call with x402](#how-x402-works) · [Browse the API directory](https://git2thechoppa.github.io/public-data-desk-x402/)**
+
 **186 live pay-per-call HTTP APIs** across **64 data packs** (24 Render services) for crypto, DeFi, chain-ecosystem, market, and on-chain intelligence — built for developers and autonomous AI agents.
 
 - **Pay per call in USDC on Base mainnet** via the open [x402](https://www.x402.org/) protocol (`exact` scheme, x402 v2).
@@ -22,6 +26,77 @@
 | Facilitator | `https://facilitator.payai.network` |
 | Live endpoints | 186 |
 | Data packs | 64 |
+
+## Hosted Apify Actors (Instant Run, Pay-Per-Event)
+
+Want structured data without installing anything? Run these Public Data Desk Actors directly in your browser on **Apify**, hosted around the clock. Sign in with an Apify account, enter your input, and export the results as JSON, CSV, or Excel, or pull them through the Apify API. **Pay by credit card through Apify — no local setup and no crypto wallet required.**
+
+| Actor | What you get | Price per 1,000 results |
+| --- | --- | --- |
+| [SEC EDGAR Filings Monitor](https://apify.com/alaska-offgrid/sec-edgar-filings-monitor) | Form 4 insider buys/sells, decoded 8-K events, and 10-K/10-Q filings | $5 / 1k filings |
+| [SEC 13F Hedge Fund Holdings](https://apify.com/alaska-offgrid/sec-13f-holdings-tracker) | Institutional buys, sells, and quarter-over-quarter position changes | $3 / 1k holdings |
+| [SEC XBRL Financials API](https://apify.com/alaska-offgrid/sec-xbrl-company-fundamentals) | Income statements, balance sheets, and cash flow statements | $5 / 1k fiscal periods |
+| [SEC Form D Startup Funding Leads](https://apify.com/alaska-offgrid/sec-form-d-funding-monitor) | Newly filed startup funding rounds, amounts raised, and officer names | $15 / 1k filings |
+| [Shopify Product & Price Monitor](https://apify.com/alaska-offgrid/shopify-products-price-monitor) | Product variants, prices, and stock availability | $1.50 / 1k products |
+| [Website Email & Contact Scraper](https://apify.com/alaska-offgrid/website-contact-finder) | Bulk B2B emails checked against domain MX records, plus phone numbers and social profiles | $3 / 1k websites |
+| [Greenhouse, Lever & Ashby 7-ATS Job Monitor](https://apify.com/alaska-offgrid/career-site-jobs-monitor) | Startup and tech hiring signals across seven applicant tracking systems | $1.50 / 1k jobs |
+| [Website to Markdown for AI & RAG](https://apify.com/alaska-offgrid/web-page-to-markdown) | Clean Markdown and text chunks for AI and RAG pipelines | $1 / 1k pages |
+
+Prices are for returned results; a small Actor start fee also applies. Check each Actor's page for current pricing.
+
+**Prefer paying per API call in USDC?** The same Public Data Desk data platform offers 186 crypto, DeFi, market, and on-chain APIs at **$0.01 or $0.02 per call** via [x402](#how-x402-works), with no account required. Search the catalog for free using the [MCP server](#copy-paste-setup).
+
+## Copy-Paste Setup
+
+The MCP server is built from this repository and runs locally over stdio. It requires [Node.js](https://nodejs.org/) 18 or newer and Git. No environment variables are needed to start it.
+
+```bash
+git clone https://github.com/Git2TheChoppa/public-data-desk-x402.git
+cd public-data-desk-x402/mcp
+npm ci
+npm run build
+```
+
+In either configuration below, replace `/absolute/path/to/public-data-desk-x402` with the absolute path to your clone (run `pwd` in the repository root on macOS/Linux). On Windows, use forward slashes, for example `C:/Users/you/public-data-desk-x402/mcp/dist/src/index.js`. Keep any servers already listed in `mcpServers`.
+
+### Cursor
+
+Create or edit `~/.cursor/mcp.json` for all projects, or `.cursor/mcp.json` for a single project. Then enable **public-data-desk-x402** in Cursor's MCP settings.
+
+```json
+{
+  "mcpServers": {
+    "public-data-desk-x402": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/public-data-desk-x402/mcp/dist/src/index.js"
+      ]
+    }
+  }
+}
+```
+
+### Claude Desktop
+
+Open **Settings → Developer → Edit Config** to edit `claude_desktop_config.json`:
+
+- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "public-data-desk-x402": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/public-data-desk-x402/mcp/dist/src/index.js"
+      ]
+    }
+  }
+}
+```
+
+Save the file and fully quit and reopen Claude Desktop. Ask your assistant to **search Public Data Desk for stablecoin yield APIs under $0.01** to try it. Searching is free; paid calls require a payment signed by your own wallet.
 
 ## How x402 works
 
@@ -166,26 +241,9 @@ See [`ts/README.md`](ts/README.md) for full usage.
 | `search_endpoints` | Search/filter all live endpoints by `query`, `category`, `max_price_usdc`, `limit`. |
 | `call_x402_endpoint` | Call a catalogued endpoint. Without `payment_signature` it returns the decoded HTTP 402 x402 payment requirements; with a base64 `payment_signature` (sent as `PAYMENT-SIGNATURE`) it makes the paid call. Only `https://*.onrender.com` URLs listed in `catalog.json` are allowed. |
 
-```bash
-git clone https://github.com/Git2TheChoppa/public-data-desk-x402.git
-cd public-data-desk-x402/mcp
-npm install && npm run build
-```
+See [Copy-Paste Setup](#copy-paste-setup) for Cursor and Claude Desktop configuration.
 
-**Claude Desktop** (`claude_desktop_config.json`) / **Cursor** (`.cursor/mcp.json`):
-
-```json
-{
-  "mcpServers": {
-    "public-data-desk-x402": {
-      "command": "node",
-      "args": ["/absolute/path/to/public-data-desk-x402/mcp/dist/src/index.js"]
-    }
-  }
-}
-```
-
-Test it from a terminal:
+Test this server from the repository root:
 
 ```bash
 cat <<'EOF' | node mcp/dist/src/index.js
@@ -196,6 +254,15 @@ EOF
 ```
 
 The MCP server never holds a private key: it returns payment requirements, and your agent or wallet signs them.
+
+### Docker
+
+Build and run the stdio MCP server from the repository root:
+
+```bash
+docker build -t public-data-desk-mcp .
+docker run -i --rm public-data-desk-mcp
+```
 
 ### Glama listing
 
@@ -537,6 +604,10 @@ All endpoints are `GET` and return JSON. Prices are per call in USDC on Base. Fu
 ## Data & disclaimer
 
 Responses aggregate public data sources (for example DefiLlama, mempool.space, DEX and derivatives APIs, SEC EDGAR, Polymarket). Data is informational only and is not financial, investment, or legal advice.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 ## License
 
