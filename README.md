@@ -197,6 +197,12 @@ EOF
 
 The MCP server never holds a private key: it returns payment requirements, and your agent or wallet signs them.
 
+### Glama listing
+
+The MCP server is listed on Glama: [Public Data Desk on Glama](https://glama.ai/mcp/servers/Git2TheChoppa/public-data-desk-x402). There you can browse the server's tools, check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![Git2TheChoppa/public-data-desk-x402 MCP server](https://glama.ai/mcp/servers/Git2TheChoppa/public-data-desk-x402/badges/score.svg)](https://glama.ai/mcp/servers/Git2TheChoppa/public-data-desk-x402)
+
 ## Categories
 
 | Category | Description | Endpoints |
